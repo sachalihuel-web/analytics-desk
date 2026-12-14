@@ -147,3 +147,6 @@ body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",san
 @media(max-width:400px){.dash-ring{grid-template-columns:95px minmax(0,1fr)}.dash-ring svg{width:95px;height:95px}}
 @media(prefers-reduced-motion:reduce){.hero-copy,.hero-visual{animation:none!important}.dash-ring .ring-value{transition:none}}
 @media print{#nav-toggle{display:none!important}.nav-collapsed{display:block}}
+
+/* Keep sidebar labels readable in expanded mode. */
+.side nav a .nav-text{font-size:13px;font-weight:inherit;color:inherit;line-height:1.45}.side nav a.nav-active .nav-text{color:inherit}
