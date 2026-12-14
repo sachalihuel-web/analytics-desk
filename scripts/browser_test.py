@@ -1,4 +1,5 @@
 from collections import Counter
+from urllib.parse import parse_qs, urlsplit
 import json
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -400,5 +401,95 @@ with sync_playwright() as p:
     other.close()
     persist_consent("withdraw both", False, False)
     print("Matriz aislada: rechazo, permisos independientes y retirada verificados")
+    # The auditor must never contact Google until the user submits a public URL.
+    ctx.close()
+    audit_ctx = b.new_context(viewport={"width": 390, "height": 844})
+    audit_page = audit_ctx.new_page()
+    audit_page.set_default_timeout(5000)
+    audit_requests = []
+    request_status = 200
+    fixture = {
+        "finalDisplayedUrl": "https://www.indicabi.cl/",
+        "configSettings": {"formFactor": "mobile"},
+        "categories": {
+            "performance": {"score": 0.68, "auditRefs": [
+                {"id": "size", "weight": 10}, {"id": "skip", "weight": 0}
+            ]},
+            "seo": {"score": 0.91, "auditRefs": [{"id": "head", "weight": 5}]},
+        },
+        "audits": {
+            "size": {"score": 0.3, "title": "<img src=x onerror=alert(1)>",
+                     "displayValue": "Diagnóstico de prueba"},
+            "head": {"score": 0, "title": "Revisar título"},
+            "skip": {"score": 0, "title": "Sin ponderación"},
+        }
+    }
+
+    def audit_route(route):
+        url = route.request.url
+        if url.startswith(base):
+            route.continue_()
+        elif url.startswith("https://www.googleapis.com/pagespeedonline/v5/runPagespeed?"):
+            audit_requests.append(url)
+            route.fulfill(status=request_status, headers={
+                "Access-Control-Allow-Origin": "*",
+                "Content-Type": "application/json",
+            }, body=json.dumps({"lighthouseResult": fixture}))
+        else:
+            raise AssertionError(f"Unexpected external request from auditor: {url}")
+
+    audit_ctx.route("**/*", audit_route)
+    audit_page.goto(base + "auditoria/")
+    assert audit_page.get_by_role("heading", name="Auditá una página por su URL").is_visible()
+    assert not audit_requests
+    for invalid_url in ("http://localhost/", "http://127.0.0.1/", "http://[::1]/",
+                        "https://equipo.local/", "https://usuario@indicabi.cl/",
+                        "javascript:alert(1)"):
+        audit_page.locator("#audit-url").fill(invalid_url)
+        audit_page.locator("#audit-submit").click()
+        assert audit_page.locator("#audit-error").is_visible()
+        assert not audit_requests
+    audit_page.locator("#audit-url").fill("www.indicabi.cl/?private=remove#token")
+    audit_page.locator("#audit-submit").click()
+    audit_page.locator("#audit-result").wait_for()
+    args = parse_qs(urlsplit(audit_requests[-1]).query)
+    assert args["url"] == ["https://www.indicabi.cl/"] and "key" not in args
+    assert args["strategy"] == ["mobile"]
+    assert set(args["category"]) == {"performance", "accessibility", "seo"}
+    assert audit_page.locator("#audit-scores dd").all_inner_texts() == [
+        "68 de 100", "No disponible", "91 de 100"
+    ]
+    assert audit_page.locator("#audit-tips li").count() == 2
+    assert "<img" in audit_page.locator("#audit-tips").inner_text()
+    assert audit_page.locator("#audit-tips img").count() == 0
+    assert audit_page.locator("#audit-result-title").evaluate("el => el === document.activeElement")
+    assert audit_page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert audit_page.evaluate("localStorage.length") == 0
+
+    request_status = 429
+    audit_page.locator("#audit-device").select_option("desktop")
+    audit_page.locator("#audit-submit").click()
+    audit_page.locator("#audit-error").wait_for()
+    assert "cupo" in audit_page.locator("#audit-error").inner_text()
+    assert not audit_page.locator("#audit-result").is_visible()
+    assert audit_page.locator("#audit-open-google").is_visible()
+    assert parse_qs(urlsplit(audit_requests[-1]).query)["strategy"] == ["desktop"]
+
+    audit_page.locator("#audit-import").set_input_files({
+        "name": "lighthouse.json",
+        "mimeType": "application/json",
+        "buffer": json.dumps(fixture).encode(),
+    })
+    audit_page.locator("#audit-result").wait_for()
+    assert "importado" in audit_page.locator("#audit-scope").inner_text()
+    assert len(audit_requests) == 2
+    audit_page.locator("#audit-import").set_input_files({
+        "name": "bad.json", "mimeType": "application/json", "buffer": b"{}",
+    })
+    audit_page.locator("#audit-error").wait_for()
+    assert not audit_page.locator("#audit-result").is_visible()
+    assert len(audit_requests) == 2
+    audit_ctx.close()
+    print("Auditor por URL: parámetros, resultados, cuota e importación aislada OK")
     b.close()
 srv.shutdown()
