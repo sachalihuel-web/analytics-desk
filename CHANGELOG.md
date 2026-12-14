@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2.5.0 — 2026-12-14
+- Fondo premium generado para Analytics Desk, optimizado en WebP (480 × 270, 3.5 KB) y alojado localmente. Capas de contraste en portada y cabecera del dashboard, textura discreta en áreas de contenido.
+- Adaptación móvil y de impresión; sin cambios en medición. Validación visual en producción pendiente.
+
 ## 2.4.1 — 2026-12-14
 - Integración selectiva del contrato de nueve eventos personalizados desde la rama de instrumentación; lista permitida y limpieza de valores Data Layer, categorías completas.
 - Conservado el diseño v2.4.0 y la barrera analytics.enabled=false. El informe de GTM indica 30 cambios en borrador; publicación, privacidad y QA pendientes.
