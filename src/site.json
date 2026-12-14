@@ -1,1 +1,9 @@
-{"base_url":"https://analytics.indicabi.cl/","analytics":{"gtm_id":"","ga4_id":"","clarity_id":""}}
+{
+  "base_url": "https://analytics.indicabi.cl/",
+  "analytics": {
+    "gtm_id": "GTM-M2TN7QJG",
+    "ga4_id": "",
+    "clarity_id": "zszfhw7ga9",
+    "enabled": false
+  }
+}
