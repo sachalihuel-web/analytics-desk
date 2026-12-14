@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## Sin publicar — TASK-008
+- Integración de TASK-007 y sincronización de versiones de recursos en el HTML generado.
+- Verificación independiente de Search Console, inventario, sitemap y medición desactivada.
+- Pruebas Chromium, exportación en diez monedas, consentimiento y eventos aislados en CI.
+- Informe técnico y propuesta de privacidad.
+
 ## 2.5.1 — 2026-12-14
 - Retirada de la imagen de fondo de portada y dashboard por preferencia visual del propietario; restauración de degradado corporativo azul con arcos finos, líneas diagonales, puntos y reflejo de borde discretos en CSS.
 - Conservada la textura de puntos general en ambos temas. Sin cambios de analítica ni contenido. Validación visual pendiente.
