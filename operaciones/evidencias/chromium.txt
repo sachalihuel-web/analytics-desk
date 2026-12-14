@@ -1,0 +1,5 @@
+1280 44 páginas, carga local máxima ms 70.69999999998254
+390 44 páginas, carga local máxima ms 51.89999999999418
+10 monedas, descarga, progreso, tema, búsqueda y medición desactivada OK
+Consentimiento, revocación y 9 eventos aislados OK [{'event': 'guide_view', 'guide_id': 'debugview', 'category': 'Analítica digital'}, {'event': 'instruction_interaction', 'step_id': '0', 'checked': True}, {'event': 'checklist_interaction', 'step_id': '0', 'checked': True}, {'event': 'reading_depth', 'percent_scrolled': 25}, {'event': 'checklist_interaction', 'step_id': 'complete', 'checked': True}, {'event': 'guide_complete', 'guide_id': 'debugview', 'category': 'Analítica digital'}, {'event': 'reading_depth', 'percent_scrolled': 50}, {'event': 'reading_depth', 'percent_scrolled': 75}, {'event': 'internal_search', 'result_count': 1}, {'event': 'reading_depth', 'percent_scrolled': 90}, {'event': 'external_link_click', 'link_domain': 'support.google.com'}, {'event': 'category_navigation', 'category': 'Analítica digital', 'category_id': 'cat-0'}, {'event': 'template_download', 'file_name': 'plan-medicion.csv'}]
+Clarity aislado OK
