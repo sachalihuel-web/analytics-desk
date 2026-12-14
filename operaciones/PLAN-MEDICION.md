@@ -11,7 +11,7 @@ El código del sitio dispara estos eventos solo con consentimiento analítico y 
 | Evento | Activador personalizado | Parámetros permitidos | Variables Data Layer | Estado GTM |
 |---|---|---|---|---|
 | guide_view | guide_view | guide_id, category | DLV - guide_id; DLV - category | creada en borrador |
-| guide_complete | guide_complete | guide_id, category | DLV - guide_id; DLV - category | etiqueta creada en borrador |
+| guide_complete | guide_complete | guide_id, category | DLV - guide_id; DLV - category | creada en borrador |
 | template_download | template_download | file_name | DLV - file_name | creada en borrador |
 | internal_search | internal_search | result_count | DLV - result_count | creada en borrador |
 | category_navigation | category_navigation | category, category_id | DLV - category; DLV - category_id | creada en borrador |
