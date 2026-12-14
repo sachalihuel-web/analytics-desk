@@ -1,26 +1,48 @@
 # Plan de medición digital
 
 ## Objetivo y activación
-Medir adopción de guías, recursos y aprendizaje sin recolectar datos personales en eventos propios. GTM y Clarity tienen IDs públicos proporcionados por el propietario (GTM-M2TN7QJG y zszfhw7ga9); GA4 confirmado por captura del flujo Analytics Desk Web: ID de medición G-YZZS511SCN, ID de flujo 16547887127. Pendiente configurar etiqueta Google en GTM original, validar moneda USD y zona horaria, y verificar recepción real. No utilizar el contenedor alternativo GTM-5G4NTFV7 sin aclarar su origen. `analytics.enabled` permanece en false: no se cargan etiquetas externas, incluso si existían preferencias anteriores. El dashboard real está pendiente. Completar política de privacidad e identidad del responsable antes de habilitar. El mecanismo propio no es una CMP certificada; validar requisitos aplicables y políticas de proveedores. Publicidad permanece denegada. No usar etiquetas de publicidad en este contenedor.
+Medir adopción de guías, recursos y aprendizaje sin recolectar datos personales en eventos propios. GTM y Clarity tienen IDs públicos proporcionados por el propietario (GTM-M2TN7QJG y zszfhw7ga9); GA4 confirmado por captura del flujo Analytics Desk Web: ID de medición G-YZZS511SCN, ID de flujo 16547887127. En la sesión autorizada se verificó la etiqueta Google «GA4 - Analytics Desk» en el espacio GTM-M2TN7QJG con ID G-YZZS511SCN, activador «Initialization - All Pages» y consentimiento adicional analytics_storage. El espacio muestra 3 cambios pendientes; la lista de activadores aparece vacía, por lo que la cobertura completa no está configurada/verificada. GA4 abre la propiedad interna 569628940, pero el Administrador devuelve un error interno repetido; moneda USD, zona horaria Santiago, dimensiones personalizadas, Google Signals y vínculos de publicidad quedan sin verificación. No publicar. El código web continúa en enabled=false. No utilizar el contenedor alternativo GTM-5G4NTFV7 sin aclarar su origen. `analytics.enabled` permanece en false: no se cargan etiquetas externas, incluso si existían preferencias anteriores. El dashboard real está pendiente. Completar política de privacidad e identidad del responsable antes de habilitar. El mecanismo propio no es una CMP certificada; validar requisitos aplicables y políticas de proveedores. Publicidad permanece denegada. No usar etiquetas de publicidad en este contenedor.
 
 Tras completar la política de privacidad, revisar el contenedor sin etiquetas publicitarias, configurar GA4 y ejecutar QA en un entorno autorizado, habilitar `analytics.enabled` explícitamente. En `src/site.json`, conservar `gtm_id` y `ga4_id` registrados; utilizar GTM como único canal de carga de GA4 y opcionalmente `clarity_id` propios. Si ambos Google IDs están definidos, gana GTM: GA4 debe configurarse dentro del contenedor. No cargar GA4 por duplicado. El build genera `docs/assets/config.js`. GTM se carga tras consentimiento analítico; Clarity se carga solo con consentimiento de UX. Consentimientos rechazados no cargan etiquetas; al retirar, se notifica estado denegado y se recarga la página. Validar comportamiento real, cookies remanentes y mecanismo de borrado conforme al proveedor antes de producción. No guardar API secrets. No introducir datos personales en parámetros URL, títulos ni etiquetas. Configurar redacción de datos, medición mejorada y filtros para evitar duplicados. Desactivar búsqueda automática si puede capturar términos libres; el evento propio solo envía cantidad de resultados.
 
-## Diccionario de eventos
-| Evento | Activador | Parámetros | Validación |
-|---|---|---|---|
-| page_view | Vista de página tras consentimiento; directo manual, GTM configurar | page_location, page_title | Una vez por carga |
-| guide_view | Carga de guía con permiso, incluida aceptación durante visita | guide_id, category | Una vez por vista |
-| external_link_click | Clic HTTPS externo | link_domain | Dominio sin query |
-| template_download | Clic de descarga | file_name | Clic, no prueba de guardado exitoso |
-| internal_search | Pausa de 600 ms en búsqueda | result_count | Sin términos libres |
-| category_navigation | Clic en categoría o guía de portada | category o category_id | Valores de catálogo |
-| reading_depth | Umbral de desplazamiento 25/50/75/90% | percent_scrolled | Una vez por umbral y vista |
-| instruction_interaction | Cambio de checkbox de paso | step_id, checked | Acción real |
-| checklist_interaction | Cambio de paso o finalización | step_id, checked | Acción real |
-| guide_complete | Marcar guía completada | guide_id, category | Puede repetirse si desmarca y vuelve a marcar; no equivale a usuario único |
-| Usuarios recurrentes | Métrica integrada GA4, no evento manual | Según GA4 | Segmentar con consentimiento; no inferir identidad |
+## Diccionario y configuración de eventos
+El código del sitio dispara estos eventos solo con consentimiento analítico y cuando la configuración está habilitada. Para GTM, crear una etiqueta de evento GA4 por evento, un activador de evento personalizado con el nombre exacto y una variable de capa de datos v2 por parámetro. Cada etiqueta debe exigir consentimiento adicional analytics_storage. Aplicar a cada etiqueta solo sus parámetros listados; no adjuntar parámetros globales a todos los eventos. Los cambios descritos son una especificación de trabajo: aún no están creados en GTM.
 
-Crear variables de Data Layer y disparadores de evento personalizado para los eventos propios en GTM; mapear parámetros a etiqueta GA4 y registrar dimensiones personalizadas cuando corresponda. Para `page_view`, elegir una sola estrategia. El modo directo usa `gtag`; GTM usa objetos en dataLayer. Revisar consentimiento predeterminado, actualización y estado de disparo. Clarity se configura en proyecto, con enmascaramiento estricto y ConsentV2. No configurar grabaciones de formularios sensibles.
+| Evento | Activador personalizado | Parámetros permitidos | Variables Data Layer |
+|---|---|---|---|
+| guide_view | guide_view | guide_id, category | DLV - guide_id; DLV - category |
+| guide_complete | guide_complete | guide_id, category | DLV - guide_id; DLV - category |
+| template_download | template_download | file_name | DLV - file_name |
+| internal_search | internal_search | result_count | DLV - result_count |
+| category_navigation | category_navigation | category, category_id | DLV - category; DLV - category_id |
+| reading_depth | reading_depth | percent_scrolled | DLV - percent_scrolled |
+| external_link_click | external_link_click | link_domain | DLV - link_domain |
+| instruction_interaction | instruction_interaction | step_id, checked | DLV - step_id; DLV - checked |
+| checklist_interaction | checklist_interaction | step_id, checked | DLV - step_id; DLV - checked |
+
+Reglas verificadas contra docs/assets/app.js:
+- guide_id es el slug de guía; category usa el nombre de categoría del catálogo.
+- category_navigation envía ambos campos; category_id usa el identificador del ancla cat-N.
+- template_download informa el nombre de archivo enlazado, no confirma que se guardó.
+- internal_search solo informa result_count; nunca envía el texto de búsqueda.
+- reading_depth informa umbrales 25, 50, 75 y 90.
+- step_id es el índice de paso como texto; checked es booleano. La finalización utiliza step_id=complete y puede volver a emitirse si se desmarca y se vuelve a marcar.
+- external_link_click envía solo hostname HTTPS.
+- Antes de cada evento a GTM, el código limpia con null todos los parámetros conocidos y luego envía el evento con su lista permitida. Así los valores de un evento previo no contaminan variables persistentes de la Data Layer. En GTM, no mapear parámetros no listados para ese evento.
+- Google Ads, conversion linker, remarketing, Floodlight y otras etiquetas publicitarias deben quedar ausentes.
+
+### Dimensiones y métricas personalizadas GA4
+Cuando el Administrador esté disponible, registrar dimensiones de evento para guide_id, category, file_name, category_id, link_domain, step_id y checked. Registrar result_count y percent_scrolled como métricas personalizadas de evento si el reporte requiere agregarlas numéricamente. Los parámetros recomendados de GA4, currency y value, no requieren una dimensión personalizada. Verificar nombres y ámbitos antes de guardar y no duplicar definiciones.
+
+### Moneda y geografía
+La moneda principal solicitada es USD y la zona horaria es America/Santiago (Santiago de Chile). La vista del Administrador de GA4 presentó error interno; ambas opciones están pendientes de verificación, no se consideran confirmadas. La moneda de informes estándar de GA4 es una configuración de propiedad; no sustituirla por CLP para transacciones individuales.
+
+Monedas admitidas para transacciones reales: USD, CLP, ARS, EUR, BRL, MXN, COP, PEN, UYU y GBP, códigos ISO 4217. Enviar currency como código ISO y value como número en la moneda original del importe, en el mismo evento de transacción. Mantener también el importe y la moneda originales en la fuente transaccional. Para un futuro dashboard multidivisa, conservar fecha/hora de transacción, país, currency y value originales, y una tabla de conversión versionada con fecha efectiva, tasa, fuente y convención de conversión. Calcular USD normalizado sin sobrescribir los importes originales; documentar ajustes históricos y redondeo. No generar ni enviar transacciones ficticias en producción. El sitio actual no implementa eventos de compra ni transmite valores monetarios.
+
+Los análisis por país, región, idioma, dispositivo, canal y fuente se basan en dimensiones estándar de GA4; validar disponibilidad y consentimiento antes de habilitar recolección. No enviar país, región ni idioma como datos personales adicionales si GA4 ya los determina del contexto y no son necesarios.
+
+## page_view y duplicación
+El sitio utiliza GTM como canal único para cargar GA4 cuando se habilite; el código no ejecuta una configuración directa de GA4 mientras GTM sea válido. Conservar una única etiqueta Google de base y confirmar en Vista previa que la carga produce exactamente un page_view por navegación. Confirmar que la opción automática de page_view de la etiqueta base no se combina con un envío manual. No publicar hasta demostrarlo en Tag Assistant.
 
 ## KPI y dashboard
 - Usuarios/sesiones por guía y categoría, recurrencia, descargas por sesión, búsquedas sin resultados, tasa de finalización por sesión con guía vista, distribución de profundidad, interacción por guía. Para tasas usar poblaciones y periodos equivalentes; denominador cero = N/D. Definir finalización única por sesión/guía con deduplicación en exploración o BigQuery; no dividir eventos repetibles sin ajuste.
