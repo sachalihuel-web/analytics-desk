@@ -370,9 +370,21 @@ with sync_playwright() as p:
     assert blocked == [clarity_url], blocked
     persist_consent("both enabled before rejecting", True, True)
 
+    # An already open tab must stop emitting when consent is withdrawn elsewhere.
+    other = ctx.new_page()
     blocked.clear()
-    set_consent(False, False, reloads=True)
+    other.goto(guide, wait_until="load")
+    assert Counter(blocked) == Counter([google_url, clarity_url]), blocked
+    assert other.evaluate("dataLayer.some(row => row.event === 'guide_view')")
+    blocked.clear()
+    with other.expect_navigation(wait_until="load"):
+        set_consent(False, False, reloads=True)
     assert_consent("withdraw both", False, False)
+    other.locator('[data-step="0"]').uncheck()
+    other.locator('[data-step="0"]').check()
+    assert not other.evaluate("dataLayer.some(row => row.event)"), "stale consent in second tab"
+    assert not blocked, blocked
+    other.close()
     persist_consent("withdraw both", False, False)
     print("Matriz aislada: rechazo, permisos independientes y retirada verificados")
     b.close()

@@ -19,3 +19,9 @@ Se integró operaciones/TASK-007-DASHBOARD.md desde docs/task-007-dashboard. La 
 Revisar CI y accesibilidad antes de fusionar. Antes de activar, cerrar la [propuesta de privacidad](PRIVACIDAD-PROPUESTA.md), confirmar responsable y retención, revisar permisos y consentimiento de cada etiqueta, comprobar duplicados, enmascaramiento y retirada en un entorno autorizado. Validar enlaces externos y rendimiento público.
 
 [Escritorio](evidencias/analytics-desk-1280.png) · [Móvil](evidencias/analytics-desk-390.png)
+
+## Seguimiento de consentimiento · 14 de diciembre de 2026
+
+La prueba aislada cubre la persistencia del rechazo, permisos de Google y de Clarity por separado, ambos juntos y su retirada individual o conjunta. Compara las solicitudes intentadas y comprueba que el almacenamiento publicitario se mantiene denegado. Rechazar en una pestaña antes dejaba activa otra pestaña que ya había cargado medición: en Chromium, un paso de guía produjo un evento adicional tras la retirada. El borrador aplica la retirada al recibir el cambio de consentimiento del mismo origen, notifica al proveedor cargado y recarga la pestaña; la prueba de dos pestañas verifica que las interacciones posteriores no generan eventos ni intentos de carga de Google o Clarity.
+
+Las solicitudes a proveedores se bloquean durante estas pruebas. No se validaron cookies reales, envíos en curso, recepción de GA4, enmascaramiento de grabaciones ni usuarios en navegadores distintos. La medición permanece desactivada; no se publicó GTM ni se modificó producción.
