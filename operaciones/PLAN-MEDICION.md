@@ -8,8 +8,8 @@ Tras completar la política de privacidad, revisar el contenedor sin etiquetas p
 ## Diccionario y configuración de eventos
 El código del sitio dispara estos eventos solo con consentimiento analítico y cuando la configuración está habilitada. Para GTM, se crearon activadores de evento personalizado con el nombre exacto y una variable Data Layer v2 por parámetro. Solo «GA4 Event - guide_view» está guardada, con sus dos parámetros y su activador exacto; faltan las otras ocho etiquetas. La plantilla GA4 declara analytics_storage entre sus comprobaciones de consentimiento integradas, de modo que el envío requiere el consentimiento analítico. La base conserva además su requisito adicional analytics_storage. Aplicar a cada etiqueta solo sus parámetros listados; no adjuntar parámetros globales a todos los eventos. Estado verificado en el espacio de trabajo GTM el 14-12-2026: los activadores y variables de las nueve filas están creados; guide_view y guide_complete tienen etiquetas GA4 guardadas. Todo sigue como borrador no publicado.
 
-| Evento | Activador personalizado | Parámetros permitidos | Variables Data Layer |
-|---|---|---|---|
+| Evento | Activador personalizado | Parámetros permitidos | Variables Data Layer | Estado GTM |
+|---|---|---|---|---|
 | guide_view | guide_view | guide_id, category | DLV - guide_id; DLV - category | etiqueta creada en borrador |
 | guide_complete | guide_complete | guide_id, category | DLV - guide_id; DLV - category | etiqueta creada en borrador |
 | template_download | template_download | file_name | DLV - file_name | etiqueta pendiente |
