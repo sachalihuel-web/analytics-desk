@@ -25,6 +25,7 @@ function update(){
  for(const k of metricKeys){const n=r[k];$("m-"+k).textContent=k==="roas"?Number.isFinite(n)?fmt(n)+"×":"N/D":k==="conversion"||k==="customer"?Number.isFinite(n)?fmt(n)+" %":"N/D":money(n,x.target)}
  for(const k of ["sessions","leads","customers"])chart(k,r.error?null:x[k],x.sessions,r.error?"N/D":fmt(x[k],0));
  for(const k of ["revenue","spend"])chart(k,r[k],Math.max(r.revenue||0,r.spend||0),money(r[k],x.target));
+ const pct=r.conversion;const ring=$("dash-ring-value");if(ring)ring.setAttribute("stroke-dasharray",(Number.isFinite(pct)?Math.max(0,Math.min(100,pct)):0)+" 100");const label=$("dash-ring-label");if(label)label.textContent=Number.isFinite(pct)?fmt(pct)+" %":"N/D";
  $("dash-export").disabled=Boolean(r.error)||!r.fx;
 }
 function syncFx(){const a=$("dash-source").value,b=$("dash-target").value,same=a===b;for(const id of ["rate","date"]){$("dash-"+id).disabled=same;$("dash-"+id).value=id==="rate"&&same?"1":""}
