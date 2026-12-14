@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2.4.1 — 2026-12-14
+- Integración selectiva del contrato de nueve eventos personalizados desde la rama de instrumentación; lista permitida y limpieza de valores Data Layer, categorías completas.
+- Conservado el diseño v2.4.0 y la barrera analytics.enabled=false. El informe de GTM indica 30 cambios en borrador; publicación, privacidad y QA pendientes.
+
 ## 2.4.0 — 2026-12-14
 - Identidad Analytics Desk by Indica BI, favicon vectorial, iconos de navegación, menú plegable persistente, sección activa y Ctrl/Cmd+K para búsqueda.
 - Monogramas visuales de herramientas (no logotipos oficiales), animaciones locales con reducción de movimiento y gráfico circular SVG reactivo en dashboard.
