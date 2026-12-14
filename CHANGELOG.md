@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2.0.4 — 2026-12-14
+- ID de GA4 G-YZZS511SCN y flujo 16547887127 confirmados por captura del propietario.
+- GTM original conservado; activación de medición permanece deshabilitada hasta privacidad, configuración de etiquetas y QA.
+
 ## 2.0.3 — 2026-12-14
 - Incorporación de IDs públicos de GTM y Clarity aportados por el propietario; GA4 pendiente.
 - Interruptor explícito de activación deshabilitado hasta completar privacidad y QA. No se cargan etiquetas externas.
