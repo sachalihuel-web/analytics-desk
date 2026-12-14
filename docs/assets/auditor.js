@@ -137,7 +137,7 @@
     const timeout = setTimeout(() => controller.abort(), 60000);
     try {
       const response = await fetch(reportUrl, {signal: controller.signal, credentials: 'omit',
-        redirect: 'error', referrerPolicy: 'no-referrer', cache: 'no-store'});
+        redirect: 'error', referrerPolicy: 'origin', cache: 'no-store'});
       if (response.status === 429) {
         showError('Google alcanzó el cupo de consultas. Probá más tarde, usá tu clave de PageSpeed o importá un informe de Lighthouse.');
         fallback.hidden = false;
