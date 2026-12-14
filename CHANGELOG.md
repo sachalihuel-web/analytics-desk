@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 2.2.0 — 2026-12-14
+- Dashboard multidivisa de simulación con 10 monedas ISO, tasa manual y fecha, métricas, embudo, comparación de ingresos y publicidad, exportación CSV.
+- Datos originales y moneda de informe separados; controles de denominador cero y embudo coherente. Sin tasas inventadas ni conexión a datos reales.
+- Generador conserva plantilla src/dashboard.html; JS local sin dependencias. Recopilación externa sigue deshabilitada. Pruebas de navegador pendientes.
+
 ## 2.1.0 — 2026-12-14
 - Rediseño visual global responsive: navegación, tarjetas, guías, recursos, dashboard y modos claro/oscuro.
 - Portada editorial con identidad Indica BI, ruta visual, acceso al dashboard y conteo por categoría; generador actualizado.
