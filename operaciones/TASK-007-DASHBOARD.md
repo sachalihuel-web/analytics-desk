@@ -1,0 +1,38 @@
+# TASK-007 · Analytics Desk: especificación y control de salida
+
+**Estado 14-12-2026:** diseño funcional documentado; edición del informe no ejecutada en esta sesión. El navegador de trabajo redirigió a inicio de sesión de Google. La sesión previa informó que la fuente GA4 quedó conectada al informe existente y que el acceso general era Restringido; no se supone que ese estado siga vigente sin una verificación nueva. No crear otro informe ni compartir acceso. Este repositorio es público: no guardar enlaces privados, cifras, consultas de usuarios, correos, capturas del informe ni resultados de clientes.
+
+## Composición que se aplicará al informe existente
+
+Cabecera «Analytics Desk | Indica BI», subtítulo «Tráfico, adquisición y uso de guías», fondo #F3F6FB, encabezado #132D52, paneles blancos, azul #1456B8 y acento #16AAAD. Jerarquía editorial del sitio: título, controles, 4 tarjetas, serie temporal y dos filas de comparaciones. Fondo de puntos solo decorativo si el editor permite reproducirlo sin restar contraste. Mantener el diseño del sitio y el simulador público aparte. No importar tablas de demostración ni llenar paneles con ceros de ejemplo.
+
+| Vista | Fuente · dimensión | Métricas y regla |
+| --- | --- | --- |
+| Resumen | GA4 · periodo seleccionado | Usuarios activos, sesiones, sesiones con interacción y tasa de interacción. No sumar usuarios de cada día para calcular usuarios del periodo. |
+| Tráfico | GA4 · fecha | Serie diaria de sesiones y, opcionalmente, usuarios activos; últimos 28 días completos, comparación con periodo anterior de igual duración. |
+| Adquisición | GA4 · grupo de canales predeterminado de la sesión | Barras ordenadas por sesiones; tasa de interacción como columna secundaria, no promediar porcentajes de los canales. |
+| Países | GA4 · país | Barras o tabla, sesiones y usuarios activos. Mantener «(not set)» distinguible. |
+| Dispositivos | GA4 · categoría de dispositivo | Barras por categoría, sesiones y tasa de interacción. |
+| Uso de guías | GA4 · nombre del evento | Recuento por evento, restringido a los nueve nombres existentes en el plan de medición. Mostrar solo eventos observados y separar instruction_interaction de checklist_interaction: una acción puede emitir ambos. No dividir guide_complete por guide_view y llamarlo tasa de conversión sin deduplicar población y sesión. |
+| Visibilidad orgánica | Search Console · Site Impression, búsqueda Web | Clics, impresiones, CTR de la fuente y tendencia por fecha. Usar URL Impression solo como fuente separada si se solicita detalle de páginas; no sumar ambos tipos ni equiparar clics GSC con sesiones GA4. |
+
+**Controles.** Fecha, país y dispositivo en la página GA4; usar la dimensión de la misma fuente. Página orgánica separada dentro del mismo informe, con sus propios controles de fecha, país y dispositivo si están disponibles en la fuente. Probar combinaciones, restablecimiento, ausencia de filas, comparación y reconciliación contra la interfaz nativa por un mismo periodo. No crear un control de cambio de propiedad. Distinguir sin filas de cero confirmado, retraso de fuente o falta de permisos. Parámetros, segmentaciones y personalizaciones adicionales se incorporan solo si GA4 los ofrece y hay datos autorizados que los respalden.
+
+**Search Console.** Conector oficial; elegir exclusivamente la propiedad del host del proyecto si figura autorizada. Si solo aparece una propiedad de dominio que mezcla subdominios, no usar Site Impression como si fuera del host: comprobar propiedad exacta o usar URL Impression con un filtro verificable de host, indicando el cambio de grano. No pedir permisos globales no necesarios ni crear propiedades. En Compartir, mantener Restringido, sin nuevos miembros, sin enlaces públicos, inserciones ni entregas programadas. Verificar propietarios y editores; confirmar lectura real en modo vista y ausencia de acceso anónimo sin revelar el enlace en este repositorio.
+
+## Puerta técnica: NO-GO para producción
+
+- **GA4:** la sesión previa no pudo verificar los ajustes administrativos. Con sesión autorizada, comprobar USD, zona horaria America/Santiago, Signals y funciones publicitarias desactivadas, búsqueda mejorada sin captura de términos y siete dimensiones + dos métricas del plan. Inventariar antes de crear definiciones y no duplicarlas.
+- **GTM:** inventario previo: una etiqueta base y nueve de evento, con consentimiento adicional de analítica informado como configurado; no publicar. Revisar en Preview una etiqueta base y una sola vía para page_view; validar los nueve eventos y sus parámetros, incluyendo limpieza de valores persistentes entre eventos. La búsqueda propia envía la cantidad de resultados, no el texto. Validar programaciones de medición mejorada que puedan duplicar eventos o capturar texto.
+- **Clarity:** enmascaramiento Strict guardado según sesión previa; verificar de nuevo y comprobar que Clarity solo se carga con permiso independiente, que se revoca y que no se registra contenido personal. Ningún cambio en la ficha en esta sesión.
+- **QA de red real:** el entorno debe estar aislado, protegerse de visitas públicas y no alterar la configuración desplegada. Inspeccionar solicitudes y almacenamiento en: carga nueva, rechazar, solo analítica, solo UX, ambas y revocar. Ejecutar Tag Assistant y DebugView sin contaminar la propiedad comercial: comprobar primero la exclusión de tráfico de desarrollo o dejar pendiente el envío real de eventos. Si no es posible asegurar el aislamiento, usar solo interceptación local y marcar DebugView pendiente.
+- **Privacidad:** completar y revisar el aviso (responsable, contacto, finalidades, retención, destinatarios y derechos); revisar cookies al revocar y requisitos de cada proveedor. No reactivar la medición hasta superar las pruebas y confirmar las condiciones necesarias.
+
+## Evidencia de esta sesión
+
+- Rama principal consultada: `254ed23ed4b2312316469063774751b7b1b467fc`. Configuración fuente y archivo generado con `enabled: false`; sin cambios al sitio ni a la configuración desplegada.
+- Chromium, copia servida en loopback: pasaron seis casos (configuración desactivada, rechazar todo, solo analítica, solo UX, ambas y revocar/reload). Se interceptó y sustituyó toda solicitud externa antes de que saliera del navegador. Las pruebas validan selección y bloqueo de scripts del sitio, no confirman eventos reales, DebugView ni comportamiento de cookies de terceros.
+- `python3 scripts/validate.py` falla en la copia limpia: la página de verificación de Search Console no tiene canonical y el validador intenta acceder a `canonical[0]`. No retirar dicha página ni alterar producción para enmascarar el fallo. Tratar la verificación del proveedor como archivo no editorial, con una excepción acotada, antes de volver a exigir el chequeo general.
+- Abrir el informe solicitó inicio de sesión de Google en esta sesión de trabajo. Quedaron pendientes las ediciones del informe, su permiso actual, GSC y los paneles de proveedores. No se creó cuenta, propiedad ni informe, no se contrató ningún servicio, no se publicó GTM y no se incorporaron datos privados al repositorio.
+
+Fuentes oficiales: [conector Search Console](https://docs.cloud.google.com/data-studio/connect-to-search-console?hl=es-419), [DebugView](https://support.google.com/analytics/answer/7201382), [exclusión de tráfico de desarrollo](https://support.google.com/analytics/answer/13296662), [modo de consentimiento](https://developers.google.com/tag-platform/security/guides/consent) y [API de consentimiento de Clarity](https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-consent-api-v2).
