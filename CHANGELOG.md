@@ -4,7 +4,7 @@
 - Eventos de analítica limitados a una lista permitida por nombre; limpieza de parámetros Data Layer para evitar valores residuales.
 - Navegación de categorías incluye category y category_id; búsqueda interna conserva solo result_count.
 - Especificación GTM/GA4 y monedas ISO 4217 documentadas.
-- Espacio de trabajo GTM: 9 activadores personalizados y 9 variables Data Layer v2 creados; etiqueta GA4 Event - guide_view guardada con guide_id y category. Otras 8 etiquetas de evento pendientes.
+- Espacio de trabajo GTM: 9 activadores personalizados y 9 variables Data Layer v2 creados; etiquetas GA4 Event - guide_view y GA4 Event - guide_complete guardadas, cada una con guide_id y category. Otras 7 etiquetas de evento pendientes.
 - Borradores GTM sin publicar; consentimiento analítico requerido por la comprobación integrada de GA4. Recopilación web continúa deshabilitada.
 
 ## 2.0.4 — 2026-12-14
