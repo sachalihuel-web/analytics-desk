@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 2.0.2 — 2026-12-14
+- Código completo publicado en main; licencia MIT y manual original conservados.
+- Dominio personalizado confirmado en docs/CNAME; TXT verificado en GitHub y CNAME creado en Cloudflare según confirmación del propietario.
+- URL base, canonical, Open Graph, datos estructurados, sitemap, robots y rutas absolutas de la página 404 adaptados a analytics.indicabi.cl.
+- Pendientes: comprobar disponibilidad pública, HTTPS, auditoría de navegador, configuración de medición e indexación.
+
 ## 2.0.1 — 2026-12-14 (prepublicación)
 - Licencia MIT incorporada con autorización del propietario.
 - Dominio base confirmado: indicabi.cl; destino propuesto analytics.indicabi.cl.
