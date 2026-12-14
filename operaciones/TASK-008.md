@@ -25,3 +25,9 @@ Revisar CI y accesibilidad antes de fusionar. Antes de activar, cerrar la [propu
 La prueba aislada cubre la persistencia del rechazo, permisos de Google y de Clarity por separado, ambos juntos y su retirada individual o conjunta. Compara las solicitudes intentadas y comprueba que el almacenamiento publicitario se mantiene denegado. Rechazar en una pestaña antes dejaba activa otra pestaña que ya había cargado medición: en Chromium, un paso de guía produjo un evento adicional tras la retirada. El borrador aplica la retirada al recibir el cambio de consentimiento del mismo origen, notifica al proveedor cargado y recarga la pestaña; la prueba de dos pestañas verifica que las interacciones posteriores no generan eventos ni intentos de carga de Google o Clarity.
 
 Las solicitudes a proveedores se bloquean durante estas pruebas. No se validaron cookies reales, envíos en curso, recepción de GA4, enmascaramiento de grabaciones ni usuarios en navegadores distintos. La medición permanece desactivada; no se publicó GTM ni se modificó producción.
+
+## Salida del sitio sin medición · 14 de diciembre de 2026
+
+Se ejecutó un barrido de contraste y reglas A/AA con axe-core en las 44 páginas del sitio más la página 404, en temas claro y oscuro. Se verificaron por teclado el salto al contenido, búsqueda, selección de resultados, controles de una guía y preferencias de medición. Se añadió un mensaje de estado accesible para resultados y se devuelve el foco al botón de preferencias al guardar sin recarga. La comprobación del árbol de accesibilidad de Chromium complementa el teclado; no equivale a una sesión manual con NVDA, VoiceOver o TalkBack.
+
+Esta salida no autoriza medición real, publicación de etiquetas ni cambios de acceso al informe. Se conserva la configuración `enabled: false`; las validaciones con proveedores descritas arriba siguen pendientes.

@@ -48,10 +48,21 @@ with sync_playwright() as p:
         assert resp.status == 200
         assert page.locator("h1").count() == 1
     page.goto(base)
-    page.locator("#search").fill("debugview")
+    page.locator("#search").focus()
+    page.keyboard.type("debugview")
     assert page.locator("#results a").count() == 1
-    page.locator("#results a").click()
-    assert page.locator("h1").inner_text() == "DebugView"
+    search_status = page.get_by_role("status").and_(page.locator("#search-status"))
+    assert search_status.inner_text() == "1 resultado"
+    page.keyboard.press("Escape")
+    assert page.locator("#search").evaluate("el => el === document.activeElement")
+    assert not page.locator("#results").is_visible()
+    page.locator("#search").fill("")
+    assert search_status.inner_text() == ""
+    page.keyboard.type("debugview")
+    page.keyboard.press("Tab")
+    assert page.locator("#results a").evaluate("el => el === document.activeElement")
+    page.keyboard.press("Enter")
+    page.get_by_role("heading", level=1, name="DebugView", exact=True).wait_for()
     page.locator('[data-step="0"]').check()
     page.locator("#complete").check()
     page.reload()
@@ -94,7 +105,9 @@ with sync_playwright() as p:
     page.click("#preferences")
     page.check("#allow-analytics")
     page.check("#allow-clarity")
-    page.click("#consent-save")
+    page.locator("#consent-save").focus()
+    page.keyboard.press("Enter")
+    assert page.locator("#preferences").evaluate("el => el === document.activeElement")
     page.reload()
     assert not page.evaluate("dataLayer.some(x=>x.event)")
     for width, height in [(1280, 800), (390, 844)]:
