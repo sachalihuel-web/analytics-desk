@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2.3.0 — 2026-12-14
+- Ilustración vectorial SVG local en portada, iconografía de las siete especialidades y microinteracciones CSS con adaptación móvil y reducción de movimiento.
+- Sin nuevas dependencias, sin cambios de medición ni de URLs. Validación visual de navegador pendiente.
+
 ## 2.2.0 — 2026-12-14
 - Dashboard multidivisa de simulación con 10 monedas ISO, tasa manual y fecha, métricas, embudo, comparación de ingresos y publicidad, exportación CSV.
 - Datos originales y moneda de informe separados; controles de denominador cero y embudo coherente. Sin tasas inventadas ni conexión a datos reales.
