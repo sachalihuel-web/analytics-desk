@@ -1,0 +1,1 @@
+window.AD_CONFIG = {"gtm_id": "", "ga4_id": "", "clarity_id": ""};

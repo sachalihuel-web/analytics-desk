@@ -1,0 +1,1054 @@
+[
+  {
+    "title": "Google Analytics 4",
+    "description": "Medir adquisición, interacción y eventos clave.",
+    "cost": "Gratis estándar",
+    "links": [
+      {
+        "label": "Abrir herramienta",
+        "url": "https://analytics.google.com/"
+      },
+      {
+        "label": "Guía oficial",
+        "url": "https://developers.google.com/analytics/learn/marketers?hl=es-419"
+      },
+      {
+        "label": "Cuenta demo GA4",
+        "url": "https://support.google.com/analytics/answer/6367342?hl=es"
+      }
+    ],
+    "steps": [
+      "Crea o selecciona una propiedad y un flujo web; registra el ID de medición.",
+      "Define eventos y parámetros según el plan de medición.",
+      "Instala la etiqueta Google mediante GTM o integración nativa, sin duplicar instalaciones.",
+      "Prueba eventos en DebugView y luego analiza adquisición, páginas y embudos."
+    ],
+    "validation": "Cada interacción crítica aparece una vez; los eventos clave corresponden a resultados reales y no contienen datos personales.",
+    "slug": "ga4",
+    "category": "Analítica digital",
+    "requirements": "Cuenta Google, propiedad y acceso al sitio.",
+    "example": "Medir una descarga de plantilla mediante file_download y contrastar el conteo.",
+    "error": "Duplicar el page_view al instalar dos etiquetas.",
+    "source_original": "ga4"
+  },
+  {
+    "title": "Google Tag Manager",
+    "description": "Administrar etiquetas, activadores, variables y versiones.",
+    "cost": "Gratis estándar",
+    "links": [
+      {
+        "label": "Abrir herramienta",
+        "url": "https://tagmanager.google.com/"
+      },
+      {
+        "label": "Guía oficial",
+        "url": "https://developers.google.com/tag-platform/tag-manager?hl=es-419"
+      }
+    ],
+    "steps": [
+      "Crea un contenedor web e instala los fragmentos oficiales con autorización del sitio.",
+      "Configura la etiqueta Google y los eventos mediante variables y activadores.",
+      "Usa un entorno de prueba y Vista previa; revisa consentimiento y duplicados.",
+      "Publica una versión con nombre, descripción y plan de reversión."
+    ],
+    "validation": "Vista previa muestra la etiqueta y el activador correctos; existe una versión documentada.",
+    "slug": "gtm",
+    "category": "Analítica digital",
+    "requirements": "Cuenta Google, contenedor web y permiso de publicación.",
+    "example": "Activador personalizado guide_complete y etiqueta GA4.",
+    "error": "Publicar sin vista previa o permitir etiquetas sin consentimiento.",
+    "source_original": "gtm"
+  },
+  {
+    "title": "Data Layer",
+    "description": "Crear un contrato de datos entre desarrollo y analítica.",
+    "cost": "Gratis",
+    "links": [
+      {
+        "label": "Abrir herramienta",
+        "url": "https://developers.google.com/tag-platform/tag-manager/datalayer?hl=es-419"
+      },
+      {
+        "label": "Guía oficial",
+        "url": "https://developers.google.com/tag-platform/tag-manager/datalayer?hl=es-419"
+      }
+    ],
+    "steps": [
+      "Define nombres de eventos, tipos y parámetros con el equipo técnico.",
+      "Envía los eventos con dataLayer.push() cuando suceda la acción confirmada.",
+      "Configura variables de capa de datos y activadores personalizados en GTM.",
+      "Valida los valores en Vista previa y DebugView."
+    ],
+    "validation": "El evento y sus parámetros coinciden con el diccionario; no se envían emails, teléfonos ni identificadores personales directos.",
+    "slug": "data-layer",
+    "category": "Analítica digital",
+    "requirements": "Acceso al código y diccionario de eventos.",
+    "example": "Enviar guide_id y category al completar una guía.",
+    "error": "Sobrescribir window.dataLayer o enviar información personal.",
+    "source_original": "datalayer"
+  },
+  {
+    "title": "Google Tag Assistant",
+    "description": "Depurar la implementación de etiquetas y eventos.",
+    "cost": "Gratis",
+    "links": [
+      {
+        "label": "Abrir herramienta",
+        "url": "https://tagassistant.google.com/"
+      },
+      {
+        "label": "Guía oficial",
+        "url": "https://support.google.com/tagmanager/answer/13355721?hl=es"
+      },
+      {
+        "label": "DebugView",
+        "url": "https://support.google.com/analytics/answer/7201382?hl=es"
+      }
+    ],
+    "steps": [
+      "Conecta la URL autorizada desde Tag Assistant o Vista previa de GTM.",
+      "Ejecuta una acción por vez y revisa etiquetas disparadas y no disparadas.",
+      "Comprueba parámetros, estados de consentimiento y eventos en DebugView de GA4.",
+      "Registra evidencia y repite en móvil y escritorio."
+    ],
+    "validation": "Se comprueba tanto el disparo esperado como la ausencia de disparos indebidos.",
+    "slug": "tag-assistant",
+    "category": "Analítica digital",
+    "requirements": "Sitio autorizado y navegador compatible.",
+    "example": "Conectar la portada y comprobar el disparo de una etiqueta.",
+    "error": "Confundir una etiqueta detectada con un evento recibido.",
+    "source_original": "tagassistant"
+  },
+  {
+    "title": "DebugView",
+    "description": "Depurar la implementación de etiquetas y eventos.",
+    "cost": "Gratis",
+    "links": [
+      {
+        "label": "Documentación oficial",
+        "url": "https://support.google.com/analytics/answer/7201382"
+      }
+    ],
+    "steps": [
+      "Habilitar depuración en una sesión de prueba",
+      "Abrir DebugView en GA4",
+      "Realizar una interacción y abrir el evento",
+      "Contrastar parámetros y desactivar depuración"
+    ],
+    "validation": "Se comprueba tanto el disparo esperado como la ausencia de disparos indebidos.",
+    "slug": "debugview",
+    "category": "Analítica digital",
+    "requirements": "Propiedad GA4 y sesión de depuración.",
+    "example": "Completar una guía y observar guide_complete y sus parámetros.",
+    "error": "Dejar debug_mode activo para todos los visitantes.",
+    "source_original": "tagassistant"
+  },
+  {
+    "title": "Campaign URL Builder",
+    "description": "Estandarizar la atribución de campañas mediante parámetros UTM.",
+    "cost": "Gratis",
+    "links": [
+      {
+        "label": "Abrir herramienta",
+        "url": "https://ga-dev-tools.google/campaign-url-builder/"
+      },
+      {
+        "label": "Guía oficial",
+        "url": "https://support.google.com/analytics/answer/10917952?hl=es"
+      }
+    ],
+    "steps": [
+      "Define nomenclatura en minúsculas para source, medium y campaign.",
+      "Genera URL con parámetros y registra la campaña en la planilla.",
+      "Prueba redirecciones y apertura de la landing.",
+      "Revisa adquisición de tráfico en GA4 con dimensiones de sesión."
+    ],
+    "validation": "Las campañas se identifican de forma consistente; evita UTMs en enlaces internos y datos personales en URL.",
+    "slug": "campaign-url-builder",
+    "category": "Analítica digital",
+    "requirements": "URL de destino y nomenclatura de campaña.",
+    "example": "utm_source=linkedin&utm_medium=social&utm_campaign=manual.",
+    "error": "Etiquetar enlaces internos y fragmentar la atribución.",
+    "source_original": "utm"
+  },
+  {
+    "title": "Google Search Console",
+    "description": "Entender visibilidad orgánica, indexación y problemas técnicos.",
+    "cost": "Gratis",
+    "links": [
+      {
+        "label": "Abrir herramienta",
+        "url": "https://search.google.com/search-console/"
+      },
+      {
+        "label": "Guía oficial",
+        "url": "https://developers.google.com/search/docs/monitor-debug/search-console-start?hl=es"
+      }
+    ],
+    "steps": [
+      "Verifica una propiedad de dominio o prefijo URL según tus permisos.",
+      "Envía sitemap e inspecciona páginas relevantes.",
+      "Analiza consultas, páginas, clics, impresiones y CTR por dispositivo.",
+      "Prioriza errores de indexación y oportunidades con base en negocio."
+    ],
+    "validation": "Las URLs prioritarias son inspeccionadas y el informe distingue clics de GSC de sesiones de GA4.",
+    "slug": "search-console",
+    "category": "SEO y auditoría técnica",
+    "requirements": "Cuenta Google y control del dominio o archivo de verificación.",
+    "example": "Inspeccionar la URL de GA4 después de enviar el sitemap.",
+    "error": "Confundir solicitud de indexación con indexación confirmada.",
+    "source_original": "gsc"
+  },
+  {
+    "title": "Screaming Frog",
+    "description": "Rastrear arquitectura, metadatos y errores SEO.",
+    "cost": "Gratis hasta 500 URL",
+    "links": [
+      {
+        "label": "Abrir herramienta",
+        "url": "https://www.screamingfrog.co.uk/seo-spider/"
+      },
+      {
+        "label": "Guía oficial",
+        "url": "https://www.screamingfrog.co.uk/seo-spider/user-guide/"
+      }
+    ],
+    "steps": [
+      "Instala la versión gratuita y confirma autorización de rastreo.",
+      "Introduce el dominio y revisa códigos de respuesta, títulos, H1 y canonicals.",
+      "Identifica 4xx internos, redirecciones y páginas prioritarias con problemas.",
+      "Exporta hallazgos y asigna prioridad, responsable y evidencia."
+    ],
+    "validation": "El informe diferencia errores reales de exclusiones intencionales; el límite gratuito puede dejar URLs sin revisar.",
+    "slug": "screaming-frog",
+    "category": "SEO y auditoría técnica",
+    "requirements": "Instalación local y alcance autorizado.",
+    "example": "Rastrear las guías y detectar títulos repetidos.",
+    "error": "Tomar el límite gratuito como cobertura completa.",
+    "source_original": "frog"
+  },
+  {
+    "title": "PageSpeed Insights",
+    "description": "Medir rendimiento y experiencia técnica.",
+    "cost": "Gratis",
+    "links": [
+      {
+        "label": "Abrir herramienta",
+        "url": "https://pagespeed.web.dev/"
+      },
+      {
+        "label": "Guía oficial",
+        "url": "https://developers.google.com/speed/docs/insights/v5/about?hl=es-419"
+      },
+      {
+        "label": "Lighthouse",
+        "url": "https://developer.chrome.com/docs/lighthouse/overview/"
+      }
+    ],
+    "steps": [
+      "Prueba páginas clave en móvil y escritorio.",
+      "Distingue datos de campo CrUX de resultados de laboratorio Lighthouse.",
+      "Revisa LCP, INP y CLS de campo cuando existan; identifica oportunidades técnicas.",
+      "Repite mediciones comparables antes y después de los cambios."
+    ],
+    "validation": "No confunde una puntuación Lighthouse con una métrica de campo; documenta variabilidad y ausencia de datos.",
+    "slug": "pagespeed-insights",
+    "category": "SEO y auditoría técnica",
+    "requirements": "URL pública accesible.",
+    "example": "Comparar LCP móvil de inicio y una guía.",
+    "error": "Confundir resultados de laboratorio con usuarios reales.",
+    "source_original": "psi"
+  },
+  {
+    "title": "Lighthouse",
+    "description": "Medir rendimiento y experiencia técnica.",
+    "cost": "Gratis",
+    "links": [
+      {
+        "label": "Documentación oficial",
+        "url": "https://developer.chrome.com/docs/lighthouse/overview/"
+      }
+    ],
+    "steps": [
+      "Abrir DevTools y Lighthouse",
+      "Seleccionar móvil y categorías",
+      "Ejecutar auditoría en perfil limpio",
+      "Repetir y registrar oportunidades"
+    ],
+    "validation": "No confunde una puntuación Lighthouse con una métrica de campo; documenta variabilidad y ausencia de datos.",
+    "slug": "lighthouse",
+    "category": "SEO y auditoría técnica",
+    "requirements": "Chrome DevTools o CLI y URL accesible.",
+    "example": "Ejecutar auditoría móvil sobre una guía.",
+    "error": "Interpretar una única puntuación como garantía de rendimiento.",
+    "source_original": "psi"
+  },
+  {
+    "title": "Chrome DevTools",
+    "description": "Inspeccionar solicitudes, consola, almacenamiento y rendimiento.",
+    "cost": "Gratis",
+    "links": [
+      {
+        "label": "Abrir herramienta",
+        "url": "https://developer.chrome.com/docs/devtools/"
+      },
+      {
+        "label": "Guía oficial",
+        "url": "https://developer.chrome.com/docs/devtools/network/"
+      }
+    ],
+    "steps": [
+      "Abre DevTools y selecciona Network; conserva registro si hay navegación.",
+      "Filtra solicitudes de medición y revisa estados y parámetros sin copiar datos sensibles.",
+      "Comprueba consola, Application y comportamiento con distintos consentimientos.",
+      "Reproduce errores y documenta pasos, navegador y entorno."
+    ],
+    "validation": "La incidencia puede reproducirse y se distingue un error de red de un fallo de instrumentación.",
+    "slug": "chrome-devtools",
+    "category": "SEO y auditoría técnica",
+    "requirements": "Chrome y sitio de prueba.",
+    "example": "Revisar Network y Console antes y después del consentimiento.",
+    "error": "Guardar capturas que contienen identificadores de clientes.",
+    "source_original": "devtools"
+  },
+  {
+    "title": "Wappalyzer",
+    "description": "Identificar tecnologías visibles de un sitio.",
+    "cost": "Gratis limitado",
+    "links": [
+      {
+        "label": "Abrir herramienta",
+        "url": "https://www.wappalyzer.com/"
+      },
+      {
+        "label": "Guía oficial",
+        "url": "https://www.wappalyzer.com/apps/"
+      }
+    ],
+    "steps": [
+      "Instala la extensión oficial si la necesitas.",
+      "Abre el sitio autorizado y revisa CMS, etiquetas y plataformas detectadas.",
+      "Contrasta hallazgos con código y solicitudes de red.",
+      "Registra tecnologías relevantes y posibles dependencias."
+    ],
+    "validation": "Las detecciones son indicios, no prueba definitiva de configuración o cobertura.",
+    "slug": "wappalyzer",
+    "category": "SEO y auditoría técnica",
+    "requirements": "Navegador compatible y extensión oficial.",
+    "example": "Contrastar la detección de GTM con solicitudes de red.",
+    "error": "Asumir que toda tecnología no detectada está ausente.",
+    "source_original": "wappalyzer"
+  },
+  {
+    "title": "Microsoft Clarity",
+    "description": "Detectar fricción mediante mapas de calor y grabaciones.",
+    "cost": "Gratis",
+    "links": [
+      {
+        "label": "Abrir herramienta",
+        "url": "https://clarity.microsoft.com/"
+      },
+      {
+        "label": "Guía oficial",
+        "url": "https://learn.microsoft.com/en-us/clarity/"
+      },
+      {
+        "label": "Enmascaramiento",
+        "url": "https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-masking"
+      }
+    ],
+    "steps": [
+      "Crea un proyecto e instala mediante integración autorizada o GTM.",
+      "Configura enmascaramiento y consentimiento; evita zonas sensibles.",
+      "Filtra grabaciones por dispositivo, página y señales de fricción.",
+      "Agrupa patrones y propón hipótesis contrastables con GA4."
+    ],
+    "validation": "Los datos sensibles están protegidos; las conclusiones se basan en patrones, no en una sola grabación.",
+    "slug": "clarity",
+    "category": "Experiencia de usuario y conversiones",
+    "requirements": "Proyecto autorizado, consentimiento y configuración de enmascaramiento.",
+    "example": "Evaluar clics repetidos en el menú móvil.",
+    "error": "Identificar personas o interpretar una grabación aislada.",
+    "source_original": "clarity"
+  },
+  {
+    "slug": "cro",
+    "category": "Experiencia de usuario y conversiones",
+    "title": "CRO",
+    "requirements": "Objetivo, métrica principal y volumen de tráfico.",
+    "example": "Probar una mejora en la visibilidad de las plantillas.",
+    "error": "Optimizar clics sin comprobar el resultado final.",
+    "source_original": null,
+    "description": "Optimizar resultados mediante hipótesis verificables.",
+    "cost": "Método gratuito; experimentación puede costar",
+    "links": [
+      {
+        "label": "Documentación de referencia",
+        "url": "https://support.google.com/analytics/"
+      }
+    ],
+    "steps": [
+      "Definir conversión y línea base",
+      "Identificar fricción con datos",
+      "Priorizar hipótesis por impacto y esfuerzo",
+      "Medir el cambio con un diseño válido"
+    ],
+    "validation": "La mejora se evalúa con métrica principal y guardas, sin afirmar causalidad sin evidencia."
+  },
+  {
+    "slug": "embudos",
+    "category": "Experiencia de usuario y conversiones",
+    "title": "Embudos de conversión",
+    "requirements": "Eventos ordenados y definición de población.",
+    "example": "guide_view → checklist_interaction → guide_complete.",
+    "error": "Mezclar usuarios con sesiones o cambiar ventanas de análisis.",
+    "source_original": null,
+    "description": "Analizar abandono entre etapas de una trayectoria.",
+    "cost": "Gratis en GA4 estándar",
+    "links": [
+      {
+        "label": "Documentación de referencia",
+        "url": "https://support.google.com/analytics/answer/9327974"
+      }
+    ],
+    "steps": [
+      "Definir etapas y población",
+      "Abrir exploración de embudo",
+      "Elegir abierto o cerrado y ventana temporal",
+      "Segmentar y comprobar denominadores"
+    ],
+    "validation": "Cada tasa usa población y etapa explícitas."
+  },
+  {
+    "slug": "mapas-calor",
+    "category": "Experiencia de usuario y conversiones",
+    "title": "Mapas de calor",
+    "requirements": "Proyecto Clarity y páginas con suficiente tráfico.",
+    "example": "Comparar desplazamiento móvil y escritorio en una guía.",
+    "error": "Interpretar un mapa de clics como causalidad.",
+    "source_original": null,
+    "description": "Explorar patrones agregados de clic y desplazamiento.",
+    "cost": "Gratis con Clarity",
+    "links": [
+      {
+        "label": "Documentación de referencia",
+        "url": "https://learn.microsoft.com/en-us/clarity/"
+      }
+    ],
+    "steps": [
+      "Configurar consentimiento y enmascaramiento",
+      "Seleccionar página y periodo",
+      "Separar dispositivos",
+      "Contrastar patrones con eventos"
+    ],
+    "validation": "No se infieren identidades ni causalidad; se comprueba tamaño de muestra."
+  },
+  {
+    "slug": "pruebas-ab",
+    "category": "Experiencia de usuario y conversiones",
+    "title": "Pruebas A/B",
+    "requirements": "Hipótesis, asignación aleatoria y cálculo de muestra.",
+    "example": "Comparar dos textos del botón de descarga en un entorno de prueba.",
+    "error": "Detener el experimento al primer resultado favorable.",
+    "source_original": null,
+    "description": "Comparar variantes bajo asignación aleatoria.",
+    "cost": "Método gratuito; plataforma variable",
+    "links": [
+      {
+        "label": "Documentación de referencia",
+        "url": "https://www.itl.nist.gov/div898/handbook/"
+      }
+    ],
+    "steps": [
+      "Definir hipótesis, métrica y efecto mínimo",
+      "Estimar muestra y duración",
+      "Asignar variantes aleatoriamente y verificar balance",
+      "Analizar al cierre con intervalo de incertidumbre"
+    ],
+    "validation": "Documentar muestra, efecto, incertidumbre y controles de calidad."
+  },
+  {
+    "title": "Meta Ads",
+    "description": "Evaluar campañas con datos de costo y resultados.",
+    "cost": "Gestión sin licencia; pauta de pago",
+    "links": [
+      {
+        "label": "Documentación oficial",
+        "url": "https://www.facebook.com/business/tools/ads-manager"
+      }
+    ],
+    "steps": [
+      "Solicitar acceso autorizado",
+      "Definir objetivo y ventana de atribución",
+      "Exportar gasto y resultados",
+      "Conciliar conversiones con CRM"
+    ],
+    "validation": "Las discrepancias entre plataformas y ventas se explican sin prometer atribución perfecta.",
+    "slug": "meta-ads",
+    "category": "Marketing Analytics",
+    "requirements": "Cuenta publicitaria autorizada y objetivos de negocio.",
+    "example": "Comparar gasto con leads confirmados en CRM.",
+    "error": "Sumar conversiones de distintas plataformas sin deduplicar.",
+    "source_original": "ads"
+  },
+  {
+    "title": "Google Ads",
+    "description": "Evaluar campañas con datos de costo y resultados.",
+    "cost": "Gestión sin licencia; pauta de pago",
+    "links": [
+      {
+        "label": "Documentación oficial",
+        "url": "https://support.google.com/google-ads/"
+      }
+    ],
+    "steps": [
+      "Solicitar acceso autorizado",
+      "Revisar objetivos y acciones de conversión",
+      "Exportar gasto y conversiones",
+      "Conciliar resultados y CPA"
+    ],
+    "validation": "Las discrepancias entre plataformas y ventas se explican sin prometer atribución perfecta.",
+    "slug": "google-ads",
+    "category": "Marketing Analytics",
+    "requirements": "Cuenta publicitaria y acceso a conversiones.",
+    "example": "Calcular CPA por campaña de búsqueda.",
+    "error": "Optimizar por conversiones que no corresponden a resultados reales.",
+    "source_original": "ads"
+  },
+  {
+    "title": "Meta Pixel Helper",
+    "description": "Validar eventos de medición publicitaria de Meta.",
+    "cost": "Gratis",
+    "links": [
+      {
+        "label": "Abrir herramienta",
+        "url": "https://www.facebook.com/business/tools/meta-pixel"
+      },
+      {
+        "label": "Guía oficial",
+        "url": "https://www.facebook.com/business/help/198406697184603"
+      }
+    ],
+    "steps": [
+      "Instala la extensión oficial desde la tienda de Chrome.",
+      "Abre una página autorizada con el píxel configurado y verifica eventos.",
+      "Contrasta con Probar eventos en el Administrador de eventos.",
+      "Si también existe Conversions API, valida deduplicación y consentimiento."
+    ],
+    "validation": "No hay compras duplicadas; el evento y valor se verifican con el resultado comercial.",
+    "slug": "meta-pixel-helper",
+    "category": "Marketing Analytics",
+    "requirements": "Chrome y sitio con píxel autorizado.",
+    "example": "Comprobar que una compra de prueba se dispara una sola vez.",
+    "error": "Ignorar deduplicación con Conversions API.",
+    "source_original": "metapixel"
+  },
+  {
+    "slug": "atribucion",
+    "category": "Marketing Analytics",
+    "title": "Atribución",
+    "requirements": "Fuentes de tráfico y ventanas de conversión documentadas.",
+    "example": "Contrastar último clic con modelo basado en datos.",
+    "error": "Atribuir causalidad a un modelo descriptivo.",
+    "source_original": null,
+    "description": "Distribuir crédito de conversiones entre interacciones.",
+    "cost": "Gratis en funciones estándar; publicidad aparte",
+    "links": [
+      {
+        "label": "Documentación de referencia",
+        "url": "https://support.google.com/analytics/answer/10596866"
+      }
+    ],
+    "steps": [
+      "Definir evento clave y ventana",
+      "Revisar UTMs y fuentes",
+      "Comparar modelos disponibles",
+      "Conciliar con ventas y reportar límites"
+    ],
+    "validation": "Se documentan modelo, ventana y discrepancias."
+  },
+  {
+    "slug": "kpi-comerciales",
+    "category": "Marketing Analytics",
+    "title": "KPI comerciales",
+    "requirements": "Datos conciliados de gasto, ventas y clientes.",
+    "example": "Con gasto de 100000 y 5 clientes, CAC publicitario=20000 CLP.",
+    "error": "Confundir ROAS con rentabilidad.",
+    "source_original": null,
+    "description": "Evaluar eficacia y eficiencia del negocio.",
+    "cost": "Gratis con hojas de cálculo",
+    "links": [
+      {
+        "label": "Documentación de referencia",
+        "url": "https://support.google.com/analytics/"
+      }
+    ],
+    "steps": [
+      "Definir numerador, denominador y unidad",
+      "Conciliar gasto y clientes",
+      "Calcular con control de cero",
+      "Comparar periodos equivalentes"
+    ],
+    "validation": "Totales conciliados, moneda y supuestos explícitos."
+  },
+  {
+    "title": "BigQuery",
+    "description": "Consultar eventos crudos, segmentar y crear tablas analíticas.",
+    "cost": "Cuota gratuita / sandbox",
+    "links": [
+      {
+        "label": "Abrir herramienta",
+        "url": "https://console.cloud.google.com/bigquery"
+      },
+      {
+        "label": "Guía oficial",
+        "url": "https://docs.cloud.google.com/bigquery/docs/sandbox?hl=es"
+      },
+      {
+        "label": "Vincular exportación GA4",
+        "url": "https://support.google.com/analytics/answer/9823238?hl=es"
+      },
+      {
+        "label": "Dataset público GA4",
+        "url": "https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset"
+      }
+    ],
+    "steps": [
+      "Crea un proyecto de prueba y usa sandbox para explorar datasets públicos.",
+      "Si corresponde, vincula GA4 desde Administración y elige ubicación y exportación.",
+      "Consulta tablas events_* con filtros de fecha y selecciona solo columnas necesarias.",
+      "Revisa bytes procesados, cuotas, expiración y configuración de facturación."
+    ],
+    "validation": "Las consultas son reproducibles y no generan costos inesperados; las cifras pueden diferir de la interfaz GA4.",
+    "slug": "bigquery",
+    "category": "Datos e inteligencia de negocios",
+    "requirements": "Cuenta Google Cloud y control de cuotas.",
+    "example": "Consultar eventos de un dataset público por fecha.",
+    "error": "Escanear tablas sin filtros y generar costos.",
+    "source_original": "bigquery"
+  },
+  {
+    "title": "SQL",
+    "description": "Transformar datos mediante consultas reproducibles.",
+    "cost": "Gratis para aprender",
+    "links": [
+      {
+        "label": "Abrir herramienta",
+        "url": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax"
+      },
+      {
+        "label": "Guía oficial",
+        "url": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax"
+      }
+    ],
+    "steps": [
+      "Practica SELECT, WHERE, GROUP BY y agregaciones.",
+      "Aprende JOIN sin multiplicar filas; define la granularidad de cada tabla.",
+      "Usa UNNEST para parámetros anidados de GA4 y funciones de ventana cuando corresponda.",
+      "Valida totales y valores nulos contra una muestra."
+    ],
+    "validation": "La consulta documenta unidad de análisis, rango de fechas, filtros y denominadores.",
+    "slug": "sql",
+    "category": "Datos e inteligencia de negocios",
+    "requirements": "Motor SQL y dataset de ejemplo.",
+    "example": "Agrupar eventos por nombre y fecha.",
+    "error": "Duplicar filas en JOIN por granularidad incorrecta.",
+    "source_original": "sql"
+  },
+  {
+    "title": "Python",
+    "description": "Limpiar datos, crear análisis exploratorios y automatizar cálculos.",
+    "cost": "Gratis limitado en Colab",
+    "links": [
+      {
+        "label": "Documentación oficial",
+        "url": "https://docs.python.org/3/tutorial/"
+      }
+    ],
+    "steps": [
+      "Instalar Python y crear un entorno virtual",
+      "Instalar pandas si se necesita",
+      "Leer CSV y comprobar tipos",
+      "Agrupar, validar y exportar resultados"
+    ],
+    "validation": "El notebook funciona con datos de ejemplo y documenta las transformaciones.",
+    "slug": "python",
+    "category": "Datos e inteligencia de negocios",
+    "requirements": "Python local o notebook y datos anonimizados.",
+    "example": "Agrupar un CSV por canal con pandas.",
+    "error": "Cambiar tipos o eliminar nulos sin documentarlo.",
+    "source_original": "python"
+  },
+  {
+    "title": "Google Colab",
+    "description": "Limpiar datos, crear análisis exploratorios y automatizar cálculos.",
+    "cost": "Gratis limitado en Colab",
+    "links": [
+      {
+        "label": "Documentación oficial",
+        "url": "https://colab.research.google.com/"
+      }
+    ],
+    "steps": [
+      "Crear notebook",
+      "Cargar CSV sintético",
+      "Ejecutar celdas de limpieza y agregación",
+      "Guardar notebook y verificar ejecución desde cero"
+    ],
+    "validation": "El notebook funciona con datos de ejemplo y documenta las transformaciones.",
+    "slug": "colab",
+    "category": "Datos e inteligencia de negocios",
+    "requirements": "Cuenta Google y notebook sin secretos.",
+    "example": "Ejecutar el análisis de un CSV sintético de principio a fin.",
+    "error": "Depender de archivos temporales o sesiones persistentes.",
+    "source_original": "python"
+  },
+  {
+    "title": "DuckDB",
+    "description": "Analizar CSV y Parquet localmente mediante SQL.",
+    "cost": "Gratis local",
+    "links": [
+      {
+        "label": "Abrir herramienta",
+        "url": "https://duckdb.org/"
+      },
+      {
+        "label": "Guía oficial",
+        "url": "https://duckdb.org/docs/stable/"
+      }
+    ],
+    "steps": [
+      "Instala DuckDB o úsalo desde Python.",
+      "Importa archivos locales y revisa esquema y tipos.",
+      "Ejecuta agregaciones y cruces con una granularidad definida.",
+      "Exporta una tabla depurada y compara totales con la fuente."
+    ],
+    "validation": "La consulta puede repetirse sin enviar datos del cliente a servicios externos.",
+    "slug": "duckdb",
+    "category": "Datos e inteligencia de negocios",
+    "requirements": "CLI o paquete Python y archivos locales.",
+    "example": "SELECT canal, SUM(gasto) FROM read_csv_auto('kpi.csv') GROUP BY canal;",
+    "error": "Inferir tipos sin revisar formatos y moneda.",
+    "source_original": "duckdb"
+  },
+  {
+    "title": "Google Sheets",
+    "description": "Consolidar KPI, campañas, auditorías y datos comerciales.",
+    "cost": "Gratis personal",
+    "links": [
+      {
+        "label": "Abrir herramienta",
+        "url": "https://sheets.google.com/"
+      },
+      {
+        "label": "Guía oficial",
+        "url": "https://support.google.com/a/users/answer/9282959?hl=es"
+      }
+    ],
+    "steps": [
+      "Crea pestañas de datos crudos, diccionario, cálculos y dashboard.",
+      "Usa validación de datos, tablas dinámicas y fórmulas con control de división por cero.",
+      "Registra gasto, sesiones, leads y ventas con periodos comparables.",
+      "Comparte con permisos mínimos y protege fórmulas."
+    ],
+    "validation": "Las cifras son conciliables con la fuente y no hay información personal en plantillas públicas.",
+    "slug": "google-sheets",
+    "category": "Datos e inteligencia de negocios",
+    "requirements": "Cuenta Google y permisos de acceso.",
+    "example": "Tabla dinámica de sesiones y gasto por canal.",
+    "error": "Compartir datos sensibles mediante enlaces públicos.",
+    "source_original": "sheets"
+  },
+  {
+    "title": "Data Studio / Looker Studio",
+    "description": "Construir informes ejecutivos y paneles de rendimiento.",
+    "cost": "Gratis estándar",
+    "links": [
+      {
+        "label": "Abrir herramienta",
+        "url": "https://datastudio.google.com/"
+      },
+      {
+        "label": "Guía oficial",
+        "url": "https://docs.cloud.google.com/data-studio/welcome?hl=es-419"
+      }
+    ],
+    "steps": [
+      "Crea un informe y conecta GA4, GSC, Sheets o BigQuery según el caso.",
+      "Define dimensiones, métricas, filtros y controles de fecha.",
+      "Diseña vistas de negocio, adquisición y conversión con comparativos.",
+      "Valida totales, permisos de credenciales y frescura de datos."
+    ],
+    "validation": "Cada KPI tiene fuente, definición, periodo y responsable; conectores de terceros pueden ser de pago.",
+    "slug": "data-studio",
+    "category": "Datos e inteligencia de negocios",
+    "requirements": "Cuenta Google y conector autorizado.",
+    "example": "Panel de adquisición y conversión con control de fechas.",
+    "error": "Mezclar dimensiones y métricas incompatibles.",
+    "source_original": "datastudio"
+  },
+  {
+    "title": "Power BI",
+    "description": "Modelar datos y crear informes de inteligencia de negocios.",
+    "cost": "Gratis en Windows; compartir puede costar",
+    "links": [
+      {
+        "label": "Abrir herramienta",
+        "url": "https://powerbi.microsoft.com/"
+      },
+      {
+        "label": "Guía oficial",
+        "url": "https://learn.microsoft.com/es-es/power-bi/fundamentals/desktop-getting-started"
+      }
+    ],
+    "steps": [
+      "Instala Power BI Desktop en Windows.",
+      "Carga datos autorizados, transforma con Power Query y define relaciones.",
+      "Crea medidas DAX y visualizaciones con fechas y filtros.",
+      "Valida resultados y verifica licencias antes de publicar o compartir."
+    ],
+    "validation": "Modelo y medidas documentados; no presupone publicación colaborativa gratuita.",
+    "slug": "power-bi",
+    "category": "Datos e inteligencia de negocios",
+    "requirements": "Windows para Desktop y fuente autorizada.",
+    "example": "Modelo de ventas con tabla calendario y medidas DAX.",
+    "error": "Confundir gratuidad de Desktop con licencias de publicación.",
+    "source_original": "powerbi"
+  },
+  {
+    "title": "ChatGPT",
+    "description": "Asistir en hipótesis, consultas, análisis y documentación.",
+    "cost": "Plan gratuito limitado",
+    "links": [
+      {
+        "label": "Abrir herramienta",
+        "url": "https://chatgpt.com/"
+      },
+      {
+        "label": "Guía oficial",
+        "url": "https://help.openai.com/"
+      }
+    ],
+    "steps": [
+      "Entrega contexto de negocio, definiciones y datos anonimizados o sintéticos.",
+      "Solicita hipótesis, consultas SQL o una estructura de informe con supuestos.",
+      "Verifica código y cálculos contra fuentes reales antes de usarlos.",
+      "Registra decisiones humanas y evita cargar datos o credenciales sin autorización."
+    ],
+    "validation": "El análisis es verificable, distingue hechos de hipótesis y no delega la decisión final a la IA.",
+    "slug": "chatgpt",
+    "category": "Inteligencia artificial y automatización",
+    "requirements": "Cuenta y datos sintéticos o anonimizados.",
+    "example": "Pedir una hipótesis y verificar sus cálculos contra un CSV.",
+    "error": "Publicar resultados inventados o datos privados.",
+    "source_original": "chatgpt"
+  },
+  {
+    "title": "n8n",
+    "description": "Automatizar extracción, control y envío de reportes.",
+    "cost": "Community autohospedado; infraestructura aparte",
+    "links": [
+      {
+        "label": "Abrir herramienta",
+        "url": "https://n8n.io/"
+      },
+      {
+        "label": "Guía oficial",
+        "url": "https://docs.n8n.io/hosting/"
+      }
+    ],
+    "steps": [
+      "Elige una instalación local o infraestructura autorizada; revisa licencia y costos.",
+      "Crea un flujo con disparador, fuente autorizada y transformación.",
+      "Guarda credenciales en el gestor de la herramienta; no en el repositorio.",
+      "Añade control de errores, reintentos y prueba con datos ficticios."
+    ],
+    "validation": "El flujo registra fallos, no duplica resultados y usa permisos mínimos.",
+    "slug": "n8n",
+    "category": "Inteligencia artificial y automatización",
+    "requirements": "Instancia local o autorizada y credenciales gestionadas.",
+    "example": "Generar un reporte semanal a partir de un CSV de prueba.",
+    "error": "No controlar reintentos, duplicados o fallos.",
+    "source_original": "n8n"
+  },
+  {
+    "slug": "apis",
+    "category": "Inteligencia artificial y automatización",
+    "title": "APIs",
+    "requirements": "Documentación, permisos y entorno de prueba.",
+    "example": "Consumir una API pública de demostración con paginación.",
+    "error": "Publicar claves o ignorar límites y códigos de error.",
+    "source_original": null,
+    "description": "Intercambiar datos mediante contratos y solicitudes HTTP.",
+    "cost": "Depende del proveedor",
+    "links": [
+      {
+        "label": "Documentación de referencia",
+        "url": "https://developer.mozilla.org/es/docs/Web/HTTP"
+      }
+    ],
+    "steps": [
+      "Leer autenticación, cuotas y esquema",
+      "Probar una llamada sin secretos",
+      "Manejar paginación, errores y tiempos de espera",
+      "Guardar secretos únicamente en entorno servidor"
+    ],
+    "validation": "Respuesta validada, errores controlados y credenciales fuera del navegador."
+  },
+  {
+    "title": "GitHub",
+    "description": "Versionar consultas, documentación y cambios técnicos.",
+    "cost": "Gratis básico",
+    "links": [
+      {
+        "label": "Abrir herramienta",
+        "url": "https://github.com/"
+      },
+      {
+        "label": "Guía oficial",
+        "url": "https://docs.github.com/es/get-started"
+      },
+      {
+        "label": "VS Code",
+        "url": "https://code.visualstudio.com/"
+      },
+      {
+        "label": "GitHub Pages",
+        "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site"
+      }
+    ],
+    "steps": [
+      "Crea un repositorio según la sensibilidad del proyecto y edítalo en VS Code.",
+      "Versiona SQL, diccionarios y documentación; excluye datos privados y secretos.",
+      "Usa commits descriptivos y revisión de cambios.",
+      "Publica solo documentación apta para el público mediante GitHub Pages."
+    ],
+    "validation": "El historial permite reproducir cambios y ningún archivo contiene datos confidenciales.",
+    "slug": "github",
+    "category": "Inteligencia artificial y automatización",
+    "requirements": "Cuenta GitHub y Git instalado o interfaz web.",
+    "example": "Versionar una consulta SQL y revisar el diff.",
+    "error": "Subir archivos .env o datos privados.",
+    "source_original": "github"
+  },
+  {
+    "title": "Visual Studio Code",
+    "description": "Versionar consultas, documentación y cambios técnicos.",
+    "cost": "Gratis básico",
+    "links": [
+      {
+        "label": "Documentación oficial",
+        "url": "https://code.visualstudio.com/docs"
+      }
+    ],
+    "steps": [
+      "Instalar desde sitio oficial",
+      "Abrir carpeta del repositorio",
+      "Editar y revisar cambios en Source Control",
+      "Ejecutar pruebas en terminal integrada"
+    ],
+    "validation": "El historial permite reproducir cambios y ningún archivo contiene datos confidenciales.",
+    "slug": "visual-studio-code",
+    "category": "Inteligencia artificial y automatización",
+    "requirements": "Editor instalado y carpeta del proyecto.",
+    "example": "Editar una guía, revisar diferencias y ejecutar la validación.",
+    "error": "Instalar extensiones desconocidas o guardar secretos.",
+    "source_original": "github"
+  },
+  {
+    "title": "Consent Mode",
+    "description": "Respetar preferencias y controlar el comportamiento de etiquetas.",
+    "cost": "Variable según CMP",
+    "links": [
+      {
+        "label": "Documentación oficial",
+        "url": "https://developers.google.com/tag-platform/security/guides/consent"
+      }
+    ],
+    "steps": [
+      "Definir estados iniciales denegados",
+      "Vincular mecanismo de consentimiento",
+      "Actualizar estados según elección",
+      "Validar en Tag Assistant y red"
+    ],
+    "validation": "La implementación se ajusta a las preferencias; Consent Mode no reemplaza una CMP ni garantiza cumplimiento legal.",
+    "slug": "consent-mode",
+    "category": "Privacidad y consentimiento",
+    "requirements": "Plan de etiquetas, mecanismo de consentimiento y permisos.",
+    "example": "Comprobar estado denegado antes de aceptar y actualizarlo al aceptar.",
+    "error": "Creer que Consent Mode por sí solo garantiza cumplimiento.",
+    "source_original": "consent"
+  },
+  {
+    "title": "CMP",
+    "description": "Respetar preferencias y controlar el comportamiento de etiquetas.",
+    "cost": "Variable según CMP",
+    "links": [
+      {
+        "label": "Documentación oficial",
+        "url": "https://developers.google.com/tag-platform/security/guides/consent"
+      }
+    ],
+    "steps": [
+      "Inventariar finalidades y etiquetas",
+      "Elegir una CMP adecuada",
+      "Configurar rechazo, aceptación y retirada",
+      "Comprobar estados y ausencia de solicitudes indebidas"
+    ],
+    "validation": "La implementación se ajusta a las preferencias; Consent Mode no reemplaza una CMP ni garantiza cumplimiento legal.",
+    "slug": "cmp",
+    "category": "Privacidad y consentimiento",
+    "requirements": "Inventario de proveedores, finalidades y política de privacidad.",
+    "example": "Probar aceptar, rechazar y retirar consentimiento.",
+    "error": "Activar rastreadores antes de la elección o dificultar rechazo.",
+    "source_original": "consent"
+  },
+  {
+    "slug": "gobernanza",
+    "category": "Privacidad y consentimiento",
+    "title": "Gobernanza de datos",
+    "requirements": "Responsables, inventario y políticas de acceso.",
+    "example": "Definir propietario, fuente y retención de cada KPI.",
+    "error": "Crear indicadores sin definición, trazabilidad ni dueño.",
+    "source_original": null,
+    "description": "Gestionar calidad, acceso, trazabilidad y responsabilidades.",
+    "cost": "Método gratuito; infraestructura variable",
+    "links": [
+      {
+        "label": "Documentación de referencia",
+        "url": "https://www.nist.gov/privacy-framework"
+      }
+    ],
+    "steps": [
+      "Inventariar fuentes y finalidades",
+      "Asignar responsables y permisos mínimos",
+      "Definir calidad, retención y linaje",
+      "Auditar cambios y accesos"
+    ],
+    "validation": "Cada fuente tiene responsable, controles y trazabilidad."
+  },
+  {
+    "slug": "proteccion-datos",
+    "category": "Privacidad y consentimiento",
+    "title": "Protección de información personal",
+    "requirements": "Inventario de tratamiento, responsables y revisión normativa aplicable.",
+    "example": "Eliminar emails de URLs, eventos y archivos de demostración.",
+    "error": "Confundir seudonimización con anonimización.",
+    "source_original": null,
+    "description": "Reducir exposición y tratar datos personales responsablemente.",
+    "cost": "Controles básicos gratuitos; asesoría variable",
+    "links": [
+      {
+        "label": "Documentación de referencia",
+        "url": "https://www.nist.gov/privacy-framework"
+      }
+    ],
+    "steps": [
+      "Inventariar datos y finalidad",
+      "Minimizar y aplicar controles de acceso",
+      "Establecer retención y eliminación",
+      "Revisar normativa aplicable y documentar incidentes"
+    ],
+    "validation": "No se exponen datos personales en URLs, eventos o repositorios; revisar obligaciones con especialista."
+  }
+]

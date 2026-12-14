@@ -1,0 +1,73 @@
+{
+  "kpis": [
+    [
+      "CTR",
+      "Clics / impresiones × 100",
+      "Rendimiento del anuncio o resultado orgánico."
+    ],
+    [
+      "CPC",
+      "Gasto publicitario / clics",
+      "Costo promedio por clic."
+    ],
+    [
+      "CPM",
+      "Gasto / impresiones × 1.000",
+      "Costo de alcance publicitario."
+    ],
+    [
+      "CVR por sesión",
+      "Sesiones con evento clave / sesiones × 100",
+      "No confundir con eventos clave / sesiones."
+    ],
+    [
+      "CPL",
+      "Gasto / leads confirmados",
+      "Definir qué se considera un lead."
+    ],
+    [
+      "CPA",
+      "Gasto / adquisiciones atribuidas",
+      "Definir la acción y ventana de atribución."
+    ],
+    [
+      "CAC",
+      "Costos de adquisición / clientes nuevos",
+      "Incluye costos comerciales y marketing según alcance."
+    ],
+    [
+      "ROAS",
+      "Ingresos atribuidos / gasto publicitario",
+      "No equivale a utilidad ni a ROI."
+    ],
+    [
+      "ROI",
+      "(Beneficio incremental antes de inversión − inversión) / inversión × 100",
+      "Documentar costos incluidos y supuestos."
+    ],
+    [
+      "LTV",
+      "Valor económico esperado durante la relación",
+      "Definir horizonte, margen y método de estimación."
+    ],
+    [
+      "Engagement rate GA4",
+      "Sesiones con interacción / sesiones × 100",
+      "Usar definición y configuración de GA4."
+    ]
+  ],
+  "examples": [
+    {
+      "title": "Evento de capa de datos",
+      "code": "window.dataLayer = window.dataLayer || [];\n// Ejecutar solo después de confirmar el envío exitoso.\nwindow.dataLayer.push({\n  event: 'generate_lead',\n  form_id: 'contacto_web'\n});"
+    },
+    {
+      "title": "Consulta SQL inicial",
+      "code": "-- Dataset de demostración de GA4 (BigQuery, región US).\nSELECT event_date, event_name, COUNT(*) AS events\nFROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`\nWHERE _TABLE_SUFFIX BETWEEN '20210101' AND '20210107'\nGROUP BY event_date, event_name\nORDER BY event_date, events DESC;"
+    },
+    {
+      "title": "Prompt de análisis con IA",
+      "code": "Actúa como analista digital. Con los datos sintéticos adjuntos,\ncompara periodos y canales. Identifica cambios, posibles causas,\nlimitaciones y tres hipótesis verificables. Explica denominadores,\nno inventes datos, y separa hechos de recomendaciones."
+    }
+  ]
+}
