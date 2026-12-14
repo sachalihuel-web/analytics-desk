@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2.3.1 — 2026-12-14
+- Corrección de la portada a partir de captura real: SVG ajustado al contenedor, panel visual compacto y navegación lateral más eficiente.
+- Versión de CSS en URL de portada y generador para evitar estilos antiguos en caché. Sin cambios en analítica ni datos.
+
 ## 2.3.0 — 2026-12-14
 - Ilustración vectorial SVG local en portada, iconografía de las siete especialidades y microinteracciones CSS con adaptación móvil y reducción de movimiento.
 - Sin nuevas dependencias, sin cambios de medición ni de URLs. Validación visual de navegador pendiente.
