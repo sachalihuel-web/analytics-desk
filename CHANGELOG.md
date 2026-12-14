@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 2.4.0 — 2026-12-14
+- Identidad Analytics Desk by Indica BI, favicon vectorial, iconos de navegación, menú plegable persistente, sección activa y Ctrl/Cmd+K para búsqueda.
+- Monogramas visuales de herramientas (no logotipos oficiales), animaciones locales con reducción de movimiento y gráfico circular SVG reactivo en dashboard.
+- Sin CDN, dependencias nuevas ni cambios en medición; Tailwind, Motion, Chart.js e Inter alojada aún no instalados. Pruebas de navegador pendientes.
+
 ## 2.3.1 — 2026-12-14
 - Corrección de la portada a partir de captura real: SVG ajustado al contenedor, panel visual compacto y navegación lateral más eficiente.
 - Versión de CSS en URL de portada y generador para evitar estilos antiguos en caché. Sin cambios en analítica ni datos.
