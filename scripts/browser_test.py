@@ -282,13 +282,98 @@ with sync_playwright() as p:
     assert not blocked and not events() and not errors, errors
     assert len({row["event"] for row in rows}) == 9
     print("Consentimiento, revocación y conteos exactos de 9 eventos aislados OK")
-    page.click("#preferences")
-    page.check("#allow-clarity")
-    page.click("#consent-save")
-    page.wait_for_load_state("networkidle")
-    assert (
-        blocked == ["https://www.clarity.ms/tag/test"] and not events() and not errors
-    )
-    print("Clarity aislado OK")
+    # The route above aborts every external request. This matrix verifies
+    # attempted loads and commands emitted by the site, not vendor cookies.
+    google_url = "https://www.googletagmanager.com/gtm.js?id=GTM-TEST"
+    clarity_url = "https://www.clarity.ms/tag/test"
+
+    def assert_consent(label, analytics, clarity):
+        expected = ([google_url] if analytics else []) + (
+            [clarity_url] if clarity else []
+        )
+        assert Counter(blocked) == Counter(expected), (label, blocked, expected)
+        google_commands = page.evaluate(
+            """dataLayer.filter(row => row[0] === 'consent')
+                .map(row => [row[1], row[2]])"""
+        )
+        denied = dict(
+            analytics_storage="denied",
+            ad_storage="denied",
+            ad_user_data="denied",
+            ad_personalization="denied",
+        )
+        final = {**denied, "analytics_storage": "granted" if analytics else "denied"}
+        assert google_commands[0] == ["default", denied], (label, google_commands)
+        assert google_commands[-1][1] == final, (label, google_commands)
+        assert all(
+            all(command[k] == "denied" for k in denied if k != "analytics_storage")
+            for _, command in google_commands
+        ), (label, google_commands)
+        clarity_commands = page.evaluate(
+            "Array.from(window.clarity?.q ?? [], args => Array.from(args))"
+        )
+        assert clarity_commands == (
+            [["consentv2", {"ad_Storage": "denied", "analytics_Storage": "granted"}]]
+            if clarity
+            else []
+        ), (label, clarity_commands)
+        if not analytics:
+            assert not events(), (label, events())
+        assert not errors, (label, errors)
+
+    def persist_consent(label, analytics, clarity):
+        blocked.clear()
+        page.reload(wait_until="load")
+        assert_consent(label + " after reload", analytics, clarity)
+
+    def set_consent(analytics, clarity, *, reloads):
+        page.click("#preferences")
+        page.locator("#allow-analytics").set_checked(analytics)
+        page.locator("#allow-clarity").set_checked(clarity)
+        if reloads:
+            with page.expect_navigation(wait_until="load"):
+                page.click("#consent-save")
+        else:
+            page.click("#consent-save")
+            # The asynchronous scripts have either been aborted by the route
+            # or finished by the time this document is network-idle.
+            page.wait_for_load_state("networkidle")
+
+    assert_consent("reject both", False, False)
+    blocked.clear()
+    set_consent(False, True, reloads=False)
+    assert_consent("accept only Clarity", False, True)
+    persist_consent("only Clarity", False, True)
+
+    blocked.clear()
+    set_consent(True, True, reloads=False)
+    assert blocked == [google_url], blocked  # Clarity was already loaded.
+    persist_consent("both enabled", True, True)
+
+    blocked.clear()
+    set_consent(False, True, reloads=True)
+    assert_consent("withdraw Google only", False, True)
+    persist_consent("withdraw Google only", False, True)
+
+    blocked.clear()
+    set_consent(True, True, reloads=False)
+    assert blocked == [google_url], blocked
+    persist_consent("both enabled again", True, True)
+
+    blocked.clear()
+    set_consent(True, False, reloads=True)
+    assert_consent("withdraw Clarity only", True, False)
+    persist_consent("withdraw Clarity only", True, False)
+
+    blocked.clear()
+    set_consent(True, True, reloads=False)
+    assert blocked == [clarity_url], blocked
+    persist_consent("both enabled before rejecting", True, True)
+
+    blocked.clear()
+    set_consent(False, False, reloads=True)
+    assert_consent("withdraw both", False, False)
+    persist_consent("withdraw both", False, False)
+    print("Matriz aislada: rechazo, permisos independientes y retirada verificados")
     b.close()
 srv.shutdown()
