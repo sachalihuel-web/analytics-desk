@@ -1,0 +1,2 @@
+﻿Objetivo,KPI,Evento,Activador,Parametros,Destino,Responsable,Validacion,Estado
+Captar prospectos,Leads confirmados,generate_lead,Formulario enviado con éxito,form_id,GA4,Analista,Un evento por envío confirmado,Pendiente
