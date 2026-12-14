@@ -1,3 +1,5 @@
+from collections import Counter
+import json
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from threading import Thread
@@ -152,13 +154,6 @@ with sync_playwright() as p:
     page.click("#preferences")
     page.check("#allow-analytics")
     page.click("#consent-save")
-    page.check('[data-step="0"]')
-    page.check("#complete")
-    page.fill("#search", "debugview")
-    page.wait_for_function("dataLayer.some(x=>x.event==='internal_search')")
-    page.evaluate("scrollTo(0,document.documentElement.scrollHeight)")
-    page.wait_for_function("dataLayer.some(x=>x.percent_scrolled===90)")
-
     def click_link(selector):
         page.locator(selector).first.evaluate(
             "a=>{a.addEventListener('click',e=>e.preventDefault());a.click()}"
@@ -167,30 +162,115 @@ with sync_playwright() as p:
     def events():
         return page.evaluate("dataLayer.filter(x=>x.event && x.event!=='gtm.js')")
 
-    click_link('a[href^="https://"]')
+    def counts(rows):
+        return Counter(json.dumps(row, sort_keys=True) for row in rows)
+
+    def assert_events(action, actual, expected):
+        observed, wanted = counts(actual), counts(expected)
+        assert observed == wanted, (
+            f"{action}: missing={dict(wanted - observed)}, "
+            f"extra={dict(observed - wanted)}"
+        )
+
+    def event(name, **params):
+        return {"event": name, **params}
+
+    # Locator actions can scroll incidental amounts. Test depth separately from
+    # all other events, then assert the full page to catch delayed emissions.
+    def non_depth():
+        return [row for row in events() if row["event"] != "reading_depth"]
+
+    guide_params = {"guide_id": "debugview", "category": "Analítica digital"}
+    view = event("guide_view", **guide_params)
+    complete = event("guide_complete", **guide_params)
+    search = event("internal_search", result_count=1)
+    external_click = event("external_link_click", link_domain="support.google.com")
+    expected_guide = [view]
+    assert_events("guide view", non_depth(), expected_guide)
+
+    def check_action(action, run, expected):
+        before = len(non_depth())
+        run()
+        assert_events(action, non_depth()[before:], expected)
+        expected_guide.extend(expected)
+
+    step = page.locator('[data-step="0"]')
+    for checked in (True, False, True):
+        params = {"step_id": "0", "checked": checked}
+        check_action(
+            f"guide step checked={checked}",
+            step.check if checked else step.uncheck,
+            [
+                event("instruction_interaction", **params),
+                event("checklist_interaction", **params),
+            ],
+        )
+    check_action(
+        "already checked step",
+        step.check,
+        [],
+    )
+    done = page.locator("#complete")
+    check_action(
+        "complete guide",
+        done.check,
+        [event("checklist_interaction", step_id="complete", checked=True), complete],
+    )
+    check_action(
+        "uncomplete guide",
+        done.uncheck,
+        [event("checklist_interaction", step_id="complete", checked=False)],
+    )
+
+    def search_once():
+        page.fill("#search", "debugview")
+        page.wait_for_function("dataLayer.some(x=>x.event==='internal_search')")
+
+    check_action("search", search_once, [search])
+    check_action(
+        "external link", lambda: click_link('a[href^="https://"]'), [external_click]
+    )
+
+    def scroll(y):
+        page.evaluate(
+            """y => new Promise(resolve => {
+                scrollTo({top: y, behavior: 'instant'});
+                requestAnimationFrame(() => requestAnimationFrame(resolve));
+            })""",
+            y,
+        )
+
+    scroll(10**7)
+    page.wait_for_function("dataLayer.some(x=>x.percent_scrolled===90)")
+    scroll(0)
+    scroll(10**7)
+    assert_events(
+        "guide including repeat scroll",
+        events(),
+        expected_guide
+        + [event("reading_depth", percent_scrolled=n) for n in (25, 50, 75, 90)],
+    )
     rows = events()
+
     page.goto(base)
     click_link('a[href$="#cat-0"]')
-    rows += events()
-    page.goto(base + "recursos/")
-    click_link("a[download]")
-    rows += events()
-    schema = dict(
-        guide_view="guide_id category",
-        guide_complete="guide_id category",
-        template_download="file_name",
-        internal_search="result_count",
-        category_navigation="category category_id",
-        reading_depth="percent_scrolled",
-        external_link_click="link_domain",
-        instruction_interaction="step_id checked",
-        checklist_interaction="step_id checked",
+    assert_events(
+        "category navigation",
+        events(),
+        [
+            event(
+                "category_navigation", category="Analítica digital", category_id="cat-0"
+            )
+        ],
     )
-    assert {r["event"] for r in rows} == set(schema), rows
-    for r in rows:
-        assert (
-            set(r) == {"event", *schema[r["event"]].split()} and None not in r.values()
-        ), r
+    rows += events()
+
+    page.goto(base + "recursos/")
+    download_event = event("template_download", file_name="plan-medicion.csv")
+    for clicks in (1, 2):
+        click_link("a[download]")
+        assert_events("template download", events(), [download_event] * clicks)
+    rows += events()
     assert (
         all("googletagmanager.com/gtm.js?id=GTM-TEST" in u for u in blocked) and blocked
     )
@@ -200,7 +280,8 @@ with sync_playwright() as p:
     blocked.clear()
     page.goto(guide)
     assert not blocked and not events() and not errors, errors
-    print("Consentimiento, revocación y 9 eventos aislados OK", rows)
+    assert len({row["event"] for row in rows}) == 9
+    print("Consentimiento, revocación y conteos exactos de 9 eventos aislados OK")
     page.click("#preferences")
     page.check("#allow-clarity")
     page.click("#consent-save")
