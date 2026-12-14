@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2.0.3 — 2026-12-14
+- Incorporación de IDs públicos de GTM y Clarity aportados por el propietario; GA4 pendiente.
+- Interruptor explícito de activación deshabilitado hasta completar privacidad y QA. No se cargan etiquetas externas.
+
 ## 2.0.2 — 2026-12-14
 - Código completo publicado en main; licencia MIT y manual original conservados.
 - Dominio personalizado confirmado en docs/CNAME; TXT verificado en GitHub y CNAME creado en Cloudflare según confirmación del propietario.
