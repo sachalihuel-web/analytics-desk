@@ -1,1 +1,1 @@
-window.AD_CONFIG = {"gtm_id": "", "ga4_id": "", "clarity_id": ""};
+window.AD_CONFIG = {"gtm_id": "GTM-M2TN7QJG", "ga4_id": "", "clarity_id": "zszfhw7ga9", "enabled": false};
