@@ -1,0 +1,46 @@
+<style>
+.audit-panel label + br + input, .audit-panel select { width: min(100%, 36rem); min-height: 44px; }
+#audit-submit { min-height: 44px; }
+#audit-error { font-weight: 700; }
+#audit-scope, #audit-tips { overflow-wrap: anywhere; }
+#audit-scores dt { font-weight: 700; }
+#audit-scores dd { margin: 0 0 .5rem; }
+</style>
+<section class="panel audit-panel" aria-labelledby="audit-title">
+  <p class="eyebrow">Indica BI · Auditoría web</p>
+  <h1 id="audit-title">Auditá una página por su URL</h1>
+  <p class="lead">Revisá rendimiento, accesibilidad y SEO técnico de una página pública con Lighthouse.</p>
+  <form id="audit-form" aria-describedby="audit-privacy">
+    <p><label for="audit-url"><strong>URL pública</strong></label><br>
+      <input id="audit-url" type="text" inputmode="url" maxlength="2048" placeholder="https://www.indicabi.cl/" required></p>
+    <p><label for="audit-device"><strong>Dispositivo</strong></label><br>
+      <select id="audit-device"><option value="mobile">Móvil</option><option value="desktop">Escritorio</option></select></p>
+    <details>
+      <summary>Tengo una clave de la API de PageSpeed</summary>
+      <p><label for="audit-key">Clave opcional de PageSpeed Insights</label><br>
+        <input id="audit-key" type="password" maxlength="200" autocomplete="off" spellcheck="false">
+        <small>Se usa para una consulta y no se guarda. Usá una clave restringida a PageSpeed Insights y al origen de Analytics Desk.</small></p>
+    </details>
+    <p id="audit-privacy">Al analizar, enviamos a Google la dirección pública sin parámetros ni fragmento. No pegues enlaces privados, de acceso ni con tokens. Esto no activa el seguimiento de visitantes.</p>
+    <p><button id="audit-submit" type="submit">Analizar página</button></p>
+  </form>
+  <p id="audit-status" role="status" aria-atomic="true"></p>
+  <p id="audit-error" role="alert" hidden></p>
+  <p><a id="audit-open-google" target="_blank" rel="noopener noreferrer" hidden>Probar en PageSpeed Insights ↗</a></p>
+</section>
+<section id="audit-result" class="panel" aria-labelledby="audit-result-title" hidden>
+  <h2 id="audit-result-title" tabindex="-1">Resultado de la auditoría</h2>
+  <p id="audit-scope"></p>
+  <p>Son pruebas automatizadas de laboratorio, no visitas reales ni una certificación de accesibilidad. El resultado corresponde solo a la página indicada.</p>
+  <dl id="audit-scores"></dl>
+  <h3>Hasta tres mejoras para priorizar</h3>
+  <ol id="audit-tips"></ol>
+  <p id="audit-no-tips" hidden>No se encontraron mejoras puntuadas en las categorías disponibles. Esto no descarta otros problemas.</p>
+</section>
+<details class="panel">
+  <summary>Importar un informe de Lighthouse sin hacer una consulta</summary>
+  <p>Si la API limita las consultas, podés exportar el JSON desde Lighthouse en Chrome e importarlo acá. El archivo se procesa en este navegador y no se sube.</p>
+  <label for="audit-import">Informe de Lighthouse (.json)</label>
+  <input id="audit-import" type="file" accept=".json,application/json">
+</details>
+<script defer src="../assets/auditor.js"></script>

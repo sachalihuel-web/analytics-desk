@@ -110,7 +110,7 @@ expected = {
     if p.canonical and p.meta.get("robots") != "noindex,follow"
 }
 if (
-    len(locs) != 44
+    len(locs) != len(guides) + 6
     or set(locs)
     != {
         base + str(f.relative_to(D)).removesuffix("index.html")
