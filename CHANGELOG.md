@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2.5.1 — 2026-12-14
+- Retirada de la imagen de fondo de portada y dashboard por preferencia visual del propietario; restauración de degradado corporativo azul con arcos finos, líneas diagonales, puntos y reflejo de borde discretos en CSS.
+- Conservada la textura de puntos general en ambos temas. Sin cambios de analítica ni contenido. Validación visual pendiente.
+
 ## 2.5.0 — 2026-12-14
 - Fondo premium generado para Analytics Desk, optimizado en WebP (480 × 270, 3.5 KB) y alojado localmente. Capas de contraste en portada y cabecera del dashboard, textura discreta en áreas de contenido.
 - Adaptación móvil y de impresión; sin cambios en medición. Validación visual en producción pendiente.

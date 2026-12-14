@@ -151,23 +151,30 @@ body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",san
 /* Keep sidebar labels readable in expanded mode. */
 .side nav a .nav-text{font-size:13px;font-weight:inherit;color:inherit;line-height:1.45}.side nav a.nav-active .nav-text{color:inherit}
 
-/* v2.5 — premium artwork, locally hosted and contrast-controlled */
+
+/* v2.5.1 — restrained corporate blue, geometric detail, no photographic background */
 .hero,.dashboard-intro{
- background-color:#081d35;
- background-image:linear-gradient(100deg,rgba(7,20,40,.87) 0%,rgba(7,25,45,.68) 43%,rgba(6,30,49,.32) 100%),url("premium-background.webp");
- background-size:cover,cover;
- background-position:center,center;
- border:1px solid #577896;
- box-shadow:0 18px 45px #0c27412b,inset 0 1px 0 #c3dbf02b;
+ background-color:#142c4a;
+ background-image:radial-gradient(ellipse at 98% 0%,#35638d59 0%,transparent 55%),linear-gradient(125deg,#12243e 0%,#193b60 66%,#163d50 100%);
+ border:1px solid #476787;
+ box-shadow:0 14px 38px #0c27411f,inset 0 1px 0 #ffffff13;
+ position:relative;isolation:isolate;overflow:hidden;
 }
-.hero:after{display:none}
-.hero .hero-visual{background:linear-gradient(145deg,#142e49eb,#10253ce6);border-color:#a1c7d94d;box-shadow:0 14px 35px #04182e66,inset 0 1px 0 #ffffff13}
-.hero .eyebrow{color:#a7e3e6}
-.hero .meta{border-top-color:#b8d6e34d}
-.hero .meta span{border-left-color:#bca274; color:#e4edf7}
-.hero .secondary-cta{background:#112a47b8;border-color:#9ab5cd}
-.hero .secondary-cta:hover{background:#233d58}
+.hero::after,.dashboard-intro::after{
+ content:"";display:block;position:absolute;inset:0;width:auto;height:auto;top:0;right:0;border:0;border-radius:0;box-shadow:none;z-index:-1;pointer-events:none;opacity:1;
+ background-image:radial-gradient(circle at 99% 4%,transparent 0 118px,#b4d8f01a 119px 120px,transparent 121px 151px,#b4d8f014 152px 153px,transparent 154px 186px,#b4d8f010 187px 188px,transparent 189px),
+ repeating-linear-gradient(135deg,transparent 0 47px,#d3e9ff09 48px,transparent 49px 96px),
+ radial-gradient(circle at 1px 1px,#b7d9f21a 1px,transparent 1.3px);
+ background-size:100% 100%,100% 100%,26px 26px;
+ mask-image:linear-gradient(90deg,transparent 5%,#0006 48%,#000 100%);
+}
+.hero::before,.dashboard-intro::before{content:"";position:absolute;top:0;left:24px;right:24px;height:1px;background:linear-gradient(90deg,transparent,#82bbdd8c,transparent);pointer-events:none}
+.hero .hero-visual{background:linear-gradient(145deg,#1a3555f5,#122a43f5);border-color:#7198b24f;box-shadow:0 12px 30px #07192c36,inset 0 1px 0 #ffffff13}
+.hero .eyebrow{color:#b1d7ec}.hero .meta{border-top-color:#b8d6e32b}
+.hero .meta span{border-left-color:#769cbb;color:#e4edf7}
+.hero .secondary-cta{background:#17334e9e;border-color:#8daec8}
+.hero .secondary-cta:hover{background:#294763}
 .main{background-image:radial-gradient(ellipse at 95% 0%,#76a7cb13,transparent 45%),radial-gradient(circle at 1px 1px,#799bc319 1px,transparent 1.3px);background-size:100% 600px,26px 26px;background-repeat:no-repeat,repeat}
 body.dark .main{background-image:radial-gradient(ellipse at 95% 0%,#1c80ad1c,transparent 45%),radial-gradient(circle at 1px 1px,#739cc319 1px,transparent 1.3px)}
-@media(max-width:650px){.hero,.dashboard-intro{background-image:linear-gradient(110deg,#07182bea,#09223bd1 60%,#09223b90),url("premium-background.webp");background-position:center,center right}.main{background-size:100% 400px,24px 24px}}
-@media print{.hero,.dashboard-intro,.main{background-image:none!important;box-shadow:none}.hero .meta span{color:#333}}
+@media(max-width:650px){.hero,.dashboard-intro{background-image:linear-gradient(145deg,#12243e,#193b60 74%,#163d50)}.hero::after,.dashboard-intro::after{opacity:.65}.main{background-size:100% 400px,24px 24px}}
+@media print{.hero,.dashboard-intro,.main{background-image:none!important;box-shadow:none}.hero::before,.hero::after,.dashboard-intro::before,.dashboard-intro::after{display:none!important}.hero .meta span{color:#333}}
