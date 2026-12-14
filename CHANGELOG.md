@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 2.1.0 — 2026-12-14
+- Rediseño visual global responsive: navegación, tarjetas, guías, recursos, dashboard y modos claro/oscuro.
+- Portada editorial con identidad Indica BI, ruta visual, acceso al dashboard y conteo por categoría; generador actualizado.
+- Sin librerías externas ni cambios en SEO, identificadores de medición o interruptor de privacidad. Revisión de navegador pendiente.
+
 ## 2.0.4 — 2026-12-14
 - ID de GA4 G-YZZS511SCN y flujo 16547887127 confirmados por captura del propietario.
 - GTM original conservado; activación de medición permanece deshabilitada hasta privacidad, configuración de etiquetas y QA.
