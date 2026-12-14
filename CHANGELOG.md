@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## En preparación — rama feat/analytics-desk-event-instrumentation (2026-12-14)
+- Eventos de analítica limitados a una lista permitida por nombre; limpieza de parámetros Data Layer para evitar valores residuales.
+- Navegación de categorías incluye category y category_id; búsqueda interna conserva solo result_count.
+- Especificación GTM/GA4 y monedas ISO 4217 documentadas. No se publicaron cambios GTM ni se habilitó la recopilación.
+
 ## 2.0.4 — 2026-12-14
 - ID de GA4 G-YZZS511SCN y flujo 16547887127 confirmados por captura del propietario.
 - GTM original conservado; activación de medición permanece deshabilitada hasta privacidad, configuración de etiquetas y QA.
